@@ -98,15 +98,39 @@ class VerificationTests(unittest.TestCase):
         passed = dict(request_failures=0,
                       observed=dict.fromkeys(('speed','accuracy','half_errors','token_savings'),True))
         passed['evidence_checks'] = passed['observed'].copy()
+        stage2 = dict.fromkeys(('speed','accuracy','quarter_errors','token_savings'),True)
+        passed['stage2'] = dict(observed=stage2, evidence_checks=stage2.copy())
         data = files(1)
         with patch.object(verify, 'validation', return_value=passed):
+            # The original fixture has 3x speed. It passes only the first development screen.
+            result = verify.verify(**data)
+            self.assertTrue(result['stage1_pass'])
+            self.assertEqual(result['stage2_status'], 'pending')
+            self.assertFalse(result['joint_pass'])
+            rows = list(dev_rows())
+            for row in rows:
+                if row['variant'] == 'baseline':
+                    row['seconds'] = 10
+            data['development_data'] = encode(rows)
+            review = json.loads(data['review'])
+            review['development_sha256'] = verify.digest(data['development_data'])
+            data['review'] = encode(review)
             self.assertTrue(verify.verify(**data)['joint_pass'])
+            for field in ('observed', 'evidence_checks'):
+                for metric in stage2:
+                    passed['stage2'][field][metric] = False
+                    result = verify.verify(**data)
+                    self.assertTrue(result['stage1_pass'])
+                    self.assertFalse(result['joint_pass'])
+                    passed['stage2'][field][metric] = True
             self.assertFalse(verify.verify(**{**data,'review':None})['joint_pass'])
             with self.assertRaises(ValueError):
                 verify.verify(**{**data,'holdout': data['holdout']+b'\n'})
             for metric in passed['observed']:
                 passed['evidence_checks'][metric] = None
-                self.assertFalse(verify.verify(**data)['joint_pass'])
+                result = verify.verify(**data)
+                self.assertFalse(result['joint_pass'])
+                self.assertEqual(result['stage2_status'], 'locked')
                 passed['evidence_checks'][metric] = True
             passed['request_failures'] = 1
             self.assertFalse(verify.verify(**data)['joint_pass'])

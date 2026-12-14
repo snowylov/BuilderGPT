@@ -1,4 +1,4 @@
-"""Check a single candidate locally. Exit 0 only for a reviewed joint pass."""
+"""Check a single candidate locally. Exit 0 only after both reviewed stages pass."""
 import argparse
 from hashlib import sha256
 import json
@@ -44,6 +44,7 @@ def development(rows):
     summary = summarize(rows)
     if len(TASKS) != 50 or summary['pairs'] != 50:
         summary['all_sample_goals_met'] = False
+        summary['all_stage2_sample_goals_met'] = False
     return summary
 
 
@@ -104,6 +105,12 @@ def lines(raw):
     return (parse(line) for line in raw.splitlines())
 
 
+def insufficient(report, error_key):
+    required = ('accuracy', error_key, 'speed', 'token_savings')
+    return ['Insufficient evidence for ' + key for key in required
+            if report['observed'].get(key) is not True or report['evidence_checks'].get(key) is not True]
+
+
 def verify(development_data=None, protocol=None, holdout=None, review=None):
     """Read byte snapshots. A review applies only to these exact files."""
     blocked = []
@@ -122,9 +129,7 @@ def verify(development_data=None, protocol=None, holdout=None, review=None):
         held = result['validation'] = validation(parse(protocol), digest(protocol), lines(holdout))
         if held['request_failures']:
             blocked.append('Service failures prevent a complete timing comparison')
-        for metric, evidence in held['evidence_checks'].items():
-            if not evidence or not held['observed'][metric]:
-                blocked.append('Insufficient evidence for ' + metric)
+        blocked.extend(insufficient(held, 'half_errors'))
     if not review:
         blocked.append('Missing independent review of provenance and actual total usage')
     elif not (development_data and protocol and holdout):
@@ -138,7 +143,18 @@ def verify(development_data=None, protocol=None, holdout=None, review=None):
                    ('frozen_before_sampling', 'independent_representative',
                     'complete_first_attempts', 'matched_conditions', 'actual_totals_verified')):
             blocked.append('Insufficient provenance or total-usage review')
-    result['joint_pass'] = not blocked
+    # Fixed order. Both decisions use this one immutable snapshot.
+    result['stage1_pass'] = not blocked
+    if blocked:
+        result['stage2_status'] = 'locked'
+    else:
+        if not dev['all_stage2_sample_goals_met']:
+            blocked.append('Stage 2 development screen missed the 4x targets')
+        blocked.extend('Stage 2: ' + reason for reason in
+                       insufficient(held['stage2'], 'quarter_errors'))
+        result['stage2_status'] = 'pending' if blocked else 'passed'
+    result['stage2_pass'] = result['stage2_status'] == 'passed'
+    result['joint_pass'] = result['stage1_pass'] and result['stage2_pass']
     return result
 
 

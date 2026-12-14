@@ -39,8 +39,6 @@ def evaluate(pairs, candidate, token_bound=None):
     a, b = zip(*pairs)
     ea, eb = (sum(not row['correct'] for row in arm) for arm in (a, b))
     reliability = check(candidate, n, eb)
-    errors = log_mixture(((not x['correct']) - 2 * (not y['correct'])) / 2
-                         for x, y in pairs)
     ta, tb = ([r['seconds'] for r in arm] for arm in (a, b))
     low, high = median_bounds(ta, tb, alpha)
     speed = median(ta) / median(tb)
@@ -56,14 +54,27 @@ def evaluate(pairs, candidate, token_bound=None):
     if complete and token_bound:
         tokens = log_mixture((7*x['total_tokens'] - 10*y['total_tokens']) / (10*token_bound)
                              for x, y in pairs)
-    observed = dict(accuracy=10000*eb <= n,
-                    half_errors=2*eb <= ea if ea else None,
-                    speed=speed >= 2,
-                    token_savings=10*totals[1] <= 7*totals[0] if complete else None)
-    evidence = dict(accuracy=reliability['accuracy_boundary_met'],
-                    half_errors=errors >= threshold if ea else None,
-                    speed=low > 2*high if low is not None else None,
-                    token_savings=tokens >= threshold if tokens is not None else None)
+
+    def stage(factor, error_key):
+        # Dividing by the factor keeps the worst possible paired loss at -1.
+        errors = log_mixture(((not x['correct']) - factor * (not y['correct'])) / factor
+                             for x, y in pairs)
+        return {
+            'observed': {
+                'accuracy': 10000*eb <= n,
+                error_key: factor*eb <= ea if ea else None,
+                'speed': speed >= factor,
+                'token_savings': 10*totals[1] <= 7*totals[0] if complete else None,
+            },
+            'evidence_checks': {
+                'accuracy': reliability['accuracy_boundary_met'],
+                error_key: errors >= threshold if ea else None,
+                'speed': low > factor*high if low is not None else None,
+                'token_savings': tokens >= threshold if tokens is not None else None,
+            },
+            'log_error_evidence': errors,
+        }
+
     return dict(visible=visible, visible_savings=1-visible[1]['combined']/visible[0]['combined'],
                 pairs=n, accuracy_test=reliability, errors=[ea, eb],
                 errors_fixed=sum(not x['correct'] and y['correct'] for x, y in pairs),
@@ -75,5 +86,5 @@ def evaluate(pairs, candidate, token_bound=None):
                 total_savings=1-totals[1]/totals[0] if complete else None,
                 total_tokens_per_correct=[t/(n-e) if n>e else None
                                           for t,e in zip(totals,(ea,eb))] if complete else None,
-                log_error_evidence=errors, log_token_evidence=tokens, log_boundary=threshold,
-                observed=observed, evidence_checks=evidence)
+                log_token_evidence=tokens, log_boundary=threshold,
+                **stage(2, 'half_errors'), stage2=stage(4, 'quarter_errors'))

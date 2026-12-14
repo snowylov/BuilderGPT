@@ -44,7 +44,7 @@ The generated HTML embeds the o200k_base vocabulary and a browser-adapted tokeni
 
 ## Token efficiency and errors
 
-Run `python compact/efficiency.py compact-scores.json` from the project root on a downloaded comparison. It checks input counts against the matching audit, lists mistakes fixed and introduced, and divides all visible tokens spent by the number of correct replies. If no answers were correct that ratio is undefined. Missing or timed-out attempts need a separate record and prevent a full comparison. The sample requires 50/50 correct, at most half as many errors with a nonzero baseline, at least 30% fewer visible tokens and a median time ratio of at least 2. See [independent validation](VALIDATION.md) for the 99.99% target. These descriptive results do not verify reliability or hidden usage.
+Run `python compact/efficiency.py compact-scores.json` from the project root on a downloaded comparison. It checks input counts against the matching audit, lists mistakes fixed and introduced, and divides all visible tokens spent by the number of correct replies. If no answers were correct that ratio is undefined. Missing or timed-out attempts need a separate record and prevent a full comparison. The first stage requires 50/50 correct, at most half as many errors with a nonzero baseline, at least 30% fewer visible tokens and a median time ratio of at least 2. Stage 2 raises the speed ratio to 4 and limits errors to one-quarter of baseline. Both stages keep the other targets. See [independent validation](VALIDATION.md) for the 99.99% target. These descriptive results do not verify reliability or hidden usage.
 
 ## Manual recording with resume
 
@@ -53,3 +53,18 @@ Install tiktoken 0.14.0, then run `python compact/manual.py` from the project ro
 ## Decision
 
 The recorder and browser use the same version fingerprint. Run [the combined verifier](VALIDATION.md#check-all-four-goals-together) on private files. It requires a complete development screen and fresh independent evidence for all four goals. The browser cannot establish total token usage. Software tests with synthetic values check the decision logic only.
+
+
+## Scheduled checks
+
+Run `python3 compact/monitor.py` from the project root, once per check. The monitor makes no network calls and needs only Python 3.10 or newer. It can be called directly or by a recurring task. It never opens ChatGPT, collects replies or starts another scheduled task.
+
+Use one private directory for the current version. The preferred location is `../trial-checkpoints/<version>/`, where the recorder saves `first-attempts.jsonl` and its matching `audit.csv`. A browser export named `compact-scores.json` is also supported. Keep only one development source in the study directory. For verification add `protocol.json`, `holdout.jsonl` and `review.json` as specified in the [validation protocol](VALIDATION.md). The monitor also accepts a single study in `../trial-checkpoints/` or a development export with its matching files in the workspace root. It refuses to combine locations.
+
+Each invocation atomically updates the private `last-check.json` under the version directory with a UTC timestamp, counts and stage status. No raw messages or answer keys go into this record. Input and verifier fingerprints let the monitor skip unchanged waiting data. If a record is incomplete or conflicts with another export, preserve the original attempt and investigate the files. Do not discard failures.
+
+- `waiting` means that the check worked and the evidence is insufficient. Stage 2 stays locked while stage 1 is unverified.
+- `invalid` means the check found a problem reading or validating the evidence. The monitor exits with code 2.
+- `review_pass` means both stages passed the numerical and supplied review checks. Verify authenticity and provenance against the actual trial history before reporting.
+
+The monitor returns code 0 when it ran normally, including when it is waiting. Only `compact/verify.py` with the actual evidence files uses code 0 to signal a joint performance pass. A successful check on an empty directory creates no measurements.

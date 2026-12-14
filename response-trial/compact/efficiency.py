@@ -70,6 +70,14 @@ def summarize(rows):
     report['both_priorities_met_in_sample'] = bool(valid and goals['accuracy_sample_only']
         and goals['half_as_many_errors'] and goals['visible_token_target'])
     report['all_sample_goals_met'] = valid and all(goals.values())
+    stage2 = {
+        'accuracy_sample_only': goals['accuracy_sample_only'],
+        'quarter_errors': 4*b['errors'] <= a['errors'] if a['errors'] else None,
+        'visible_token_target': goals['visible_token_target'],
+        'speed_target': report['speed_ratio'] >= 4 if report['speed_ratio'] else None,
+    }
+    report['stage2_sample_goals'] = stage2
+    report['all_stage2_sample_goals_met'] = report['all_sample_goals_met'] and all(stage2.values())
     report['reliability_verified'] = False  # Development examples cannot verify general accuracy.
     return report
 

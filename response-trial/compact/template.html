@@ -17,28 +17,53 @@ textarea[readonly]{background:#f6f8fc;min-height:195px}h2{font-size:20px;margin:
 .bar div{border-radius:5px;background:#4e79d3;height:100%}#barb{background:#13967b}
 input{width:115px}details{margin:16px 0}summary{cursor:pointer;font-weight:bold}pre{white-space:pre-wrap;font-size:12px}
 footer{font-size:14px;color:#536178}#message{min-height:24px;font-weight:600}#question{flex:1}
+.goals{margin-bottom:20px}.goals h3{font-size:18px;margin:0 0 10px}
+.goals .grid>div{border:1px solid #d9dfeb;border-radius:12px;padding:14px;background:#f8faff}
+.goals .grid{margin:14px 0}.goals p{margin:6px 0}.goals small{display:block}
+.result{display:block;color:#475369;font-size:14px;font-weight:600}
+.result[data-match="yes"]{color:#10654e}.result[data-match="no"]{color:#974015}
+.goals b{color:#192339}.goals,.scores{overflow-wrap:anywhere}
 @media(max-width:680px){.grid,.scores{grid-template-columns:1fr}article,section,details{padding:15px}#question{flex-basis:100%}main{margin-top:14px}}
 </style></head><body><main>
 <header><span>RESPONSE TRIAL / COMPACT</span><span>OFFLINE · NO API</span></header>
 <h1>Can shorter prompts keep answers accurate?</h1>
-<p>Compare 50 rewritten questions against the original benchmark. The token counts are local. To measure response time and correctness, run both prompts in fresh ChatGPT chats.</p>
+<p>Compare 50 rewritten questions against the original benchmark. Start with a 2× speed goal and half as many errors. The second stage aims for 4× speed and a quarter as many errors. Run both prompts in fresh ChatGPT chats.</p>
 <article><div class="scores">
 <div>All 50 inputs<strong id="total"></strong><p id="inputs"></p></div>
 <div>Question text alone<strong id="bodySaving"></strong><p id="bodies"></p></div>
-<div>Model performance<strong style="color:white">Untested</strong><p>No published live scores for this version.</p></div>
+<div>Model performance<strong style="color:white">Unverified</strong><p>Local input counts alone cannot establish either stage.</p></div>
 </div></article>
 <div class="row"><label for="question" style="margin:0">Question</label><select id="question"></select><button id="next">Next →</button></div>
 <p id="order"></p>
 <div class="grid" id="cards"></div>
 <article aria-live="polite"><div class="scores">
-<div>Input savings<strong id="saved"></strong><p>Prompt only</p></div>
-<div>Visible token savings<strong id="visible">—</strong><p>Goal 30% fewer, including replies</p></div>
-<div>Speed ratio<strong id="time">—</strong><p>Goal ≥ 2× as fast</p></div>
+<div>Input savings<strong id="saved"></strong><p>Selected prompt only</p></div>
+<div>Visible token savings<strong id="visible">—</strong><p>Selected prompt and reply</p></div>
+<div>Speed ratio<strong id="time">—</strong><p>Selected question only</p></div>
 </div></article>
-<div class="row"><button id="export">Download scores</button><span id="graded"></span></div>
-<p id="accuracy"></p><p id="message" role="status"></p>
+<section class="goals" aria-labelledby="goalsTitle">
+<div class="row"><h2 id="goalsTitle">Development results</h2><span id="graded"></span></div>
+<p id="coverage"></p>
+<p id="medians"></p>
+<p id="misses"></p>
+<div class="grid">
+<div><h3>Stage 1</h3>
+<p>At least 2× as fast<span class="result" id="speed1"></span></p>
+<p>At most half as many errors<span class="result" id="errors1"></span></p></div>
+<div><h3>Stage 2</h3>
+<p>At least 4× as fast<span class="result" id="speed2"></span></p>
+<p>At most a quarter as many errors<span class="result" id="errors2"></span></p></div>
+</div>
+<h3>Both stages also require</h3>
+<p><b>At least 99.99% accuracy on independent tests.</b> <span id="accuracy"></span></p>
+<p><b>At least 30% fewer total tokens.</b> <span id="tokenCounts"></span><span id="proxy" class="result"></span></p>
+<small>Visible tokens count prompts and replies only. Total model usage is unknown. These 50 development questions cannot verify either stage.</small>
+</section>
+<div class="row"><button id="export">Download scores</button></div>
+<p id="message" role="status"></p>
 <details><summary>Method and limitations</summary>
 <p>Use the same model and settings. Alternate the order shown. Record seconds from sending to completion and paste the complete visible response for each run. Baseline grading checks the last FINAL: line. Compact grading requires just the answer. Both are case-sensitive and ignore surrounding whitespace.</p>
+<p>Only pairs with both elapsed times and both replies enter the development results. Speed is baseline median time divided by compact median time. Error comparisons require at least one baseline error. Visible savings compare the sum of all prompt and reply tokens for each variant. Comparisons use unrounded values.</p>
 <p>Counts use o200k_base for visible text. The actual model tokenizer, message overhead, hidden reasoning and system instructions are unknown. No model is run or modified here. A short input cannot guarantee a quick or accurate reply.</p>
 <p>The 50 examples are hand-edited. This development screen cannot certify performance. The headline includes shorter formatting instructions. The text-only calculation excludes both suffixes. Results entered here last only until you close or refresh this page. The export contains scores, elapsed time and token counts, never chat text.</p>
 </details>
@@ -95,6 +120,38 @@ for(const k of ['a','b']){
  };
  $('sec'+k).oninput=$('out'+k).oninput=refresh;
 }
+function median(values){
+ const sorted=values.sort((a,b)=>a-b),mid=Math.floor(sorted.length/2);
+ return sorted.length%2?sorted[mid]:(sorted[mid-1]+sorted[mid])/2;
+}
+function mark(id,match,unknown,scope='sample'){
+ const el=$(id);
+ el.dataset.match=match===null?'unknown':match?'yes':'no';
+ el.textContent=match===null?unknown:(match?'Within threshold':'Outside threshold')+' · '+scope;
+}
+const isComplete=x=>x.a.seconds&&x.b.seconds&&x.a.output&&x.b.output;
+function summarize(){
+ const complete=state.filter(isComplete);
+ const n=complete.length;
+ const errors=k=>complete.filter(x=>!x[k].correct).length;
+ const base=errors('a'), misses=errors('b');
+ const [a,b]=['a','b'].map(k=>n?median(complete.map(x=>x[k].seconds)):null);
+ const ratio=n?a/b:null;
+ $('graded').textContent=n+' complete '+(n===1?'pair':'pairs')+' · '+(n-base)+' A correct · '+(n-misses)+' B correct';
+ $('coverage').textContent=n===tasks.length?'All development pairs entered.':n?
+   'Partial sample · '+n+' of '+tasks.length+' pairs.':'Enter both times and both replies to compare the stages.';
+ $('medians').textContent=n?'Median time · A '+a.toFixed(3)+' s ÷ B '+b.toFixed(3)+' s = '+ratio.toFixed(2)+'×':'';
+ $('misses').textContent=n?'Errors · A '+base+' → B '+misses:'';
+ for(const [stage,factor] of [[1,2],[2,4]]){
+   mark('speed'+stage,n?ratio>=factor:null,'Awaiting pairs');
+   mark('errors'+stage,base?factor*misses<=base:null,n?'No baseline errors to reduce':'Awaiting pairs');
+ }
+ $('accuracy').textContent=n?'B scored '+(n-misses)+'/'+n+' ('+(100*(n-misses)/n).toFixed(2)+'%) on this sample.':'';
+ const [va,vb]=['a','b'].map((k,arm)=>state.reduce((sum,row,j)=>
+   isComplete(row)?sum+tasks[j].counts[arm]+row[k].output:sum,0));
+ $('tokenCounts').textContent=n?'Visible savings · '+saving(va,vb)+' (A '+va+' → B '+vb+').':'';
+ mark('proxy',n?10*vb<=7*va:null,'Awaiting pairs','visible proxy only');
+}
 function refresh(){
  const t=tasks[i], s=state[i];
  for(const k of ['a','b']){
@@ -109,11 +166,7 @@ function refresh(){
  }
  $('time').textContent=s.a.seconds&&s.b.seconds?(s.a.seconds/s.b.seconds).toFixed(2)+'×':'—';
  $('visible').textContent=s.a.output&&s.b.output?saving(t.counts[0]+s.a.output,t.counts[1]+s.b.output):'—';
- const complete=state.filter(x=>x.a.seconds&&x.b.seconds&&x.a.output&&x.b.output);
- const errors=k=>complete.filter(x=>!x[k].correct).length;
- const misses=errors('b'), base=errors('a');
- $('accuracy').textContent=complete.length ? 'Compact accuracy '+((1-misses/complete.length)*100).toFixed(2)+'% · Errors '+base+' → '+misses+' · '+(base ? (2*misses<=base?'Error target reached in sample':'Error target missed in sample'):'No baseline errors to reduce')+'. The 99.99% reliability target requires independent validation.' : 'Goals: 99.99% accuracy and at most half as many errors.';
- $('graded').textContent=complete.length+' complete pairs · '+complete.filter(x=>x.a.correct).length+' A correct · '+complete.filter(x=>x.b.correct).length+' B correct';
+ summarize();
 }
 function display(){
  const t=tasks[i];
@@ -135,7 +188,7 @@ $('next').onclick=()=>{i=(i+1)%tasks.length;display()};
 $('export').onclick=()=>{
  const rows=[];
  state.forEach((s,j)=>{
-   if(!(s.a.seconds&&s.b.seconds&&s.a.output&&s.b.output))return;
+   if(!isComplete(s))return;
    for(const [idx,k] of ['a','b'].entries()){
      const {seconds,output,correct}=s[k];
      rows.push({task_id:tasks[j].id,variant:k==='a'?'baseline':'compact',seconds,correct,input:tasks[j].counts[idx],output,version:'{{VERSION}}',format_mismatch:k==='a'?!s[k].text.trim().split('\n').pop().trim().startsWith('FINAL:'):/^FINAL:|\n/.test(s[k].text.trim())});

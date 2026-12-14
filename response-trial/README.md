@@ -4,9 +4,18 @@
 
 [Download the offline comparison](compact/compare.html) using **Download raw file**. Version 3 clarifies three questions and asks ChatGPT to check all constraints before returning just the answer. Across 50 questions the input count fell from 3,756 to 1,924 tokens (48.8%). Live accuracy, speed and total token savings are unverified.
 
-We prioritize 99.99% accuracy and at most half as many errors. Other goals are 2× speed and 30% fewer tokens. The tool measures visible text only. [Run and score a comparison](compact/README.md) · [Reliability protocol](compact/VALIDATION.md) · [Token audit](compact/audit.csv)
+The verifier checks these targets in order for the same candidate and matched trials. Both stages remain unverified.
 
-Run `python compact/verify.py` to check the evidence requirements. The command exits with a nonzero status until a complete, reviewed comparison supports all four goals. No new ChatGPT scores are included. [Current and previous goals](VERIFICATION.md) · [Evidence file format](compact/VALIDATION.md#check-all-four-goals-together)
+| Target | Stage 1 | Stage 2 |
+|---|---:|---:|
+| Median response time relative to baseline | ≤ ½ (2× speed) | ≤ ¼ (4× speed) |
+| Errors relative to a nonzero baseline | ≤ ½ | ≤ ¼ |
+| Independent accuracy | ≥ 99.99% | ≥ 99.99% |
+| Reduction in total tokens | ≥ 30% | ≥ 30% |
+
+The browser measures visible text only. [Run and score a comparison](compact/README.md) · [Reliability protocol](compact/VALIDATION.md) · [Token audit](compact/audit.csv)
+
+Run `python3 compact/monitor.py` for a [local check](compact/README.md#scheduled-checks). It works without a web request and records when it last checked for evidence. The separate decision command `python3 compact/verify.py` with private evidence exits successfully only after both stages pass. No new ChatGPT scores are included. [Current and previous goals](VERIFICATION.md) · [Evidence file format](compact/VALIDATION.md#check-all-four-goals-together)
 
 ## Earlier experiment · Different prompts and goals
 
