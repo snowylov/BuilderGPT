@@ -1,0 +1,25 @@
+{
+  "n_pairs": 27,
+  "a_median": 3.389,
+  "b_median": 3.493,
+  "a_failures": 2,
+  "b_failures": 0,
+  "time_reduction": -0.030687518442018325,
+  "error_reduction": 1.0,
+  "n_tasks": 27,
+  "errors": 0,
+  "time_ci": [
+    -0.38136981043819307,
+    0.02654617339734534
+  ],
+  "error_ci": null,
+  "deck": "tasks",
+  "deck_size": 40,
+  "complete": false,
+  "target": 0.3,
+  "bootstrap_draws": 5000,
+  "bootstrap_seed": 1701,
+  "time_assessment": "Inconclusive",
+  "error_assessment": "Inconclusive",
+  "both_supported": false
+}

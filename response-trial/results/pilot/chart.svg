@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 730" width="1060" height="730" role="img" aria-labelledby="title desc">
+<title id="title">Elapsed seconds and correctness by task</title>
+<desc id="desc">Pilot deck · 10 of 10 pairs · complete. Circles show A. Squares show B. Shorter times lie to the left.</desc>
+<rect width="100%" height="100%" rx="16" fill="#fbfcf8"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="32" y="40" text-anchor="start" fill="#143d37" font-size="27" font-weight="700">Elapsed time and correctness</text>
+<text x="32" y="69" text-anchor="start" fill="#47615b" font-size="16" font-weight="400">Pilot deck · 10 of 10 pairs · complete</text>
+<circle cx="710" cy="35" r="6" fill="#087966"/>
+<text x="724" y="41" text-anchor="start" fill="#087966" font-size="17" font-weight="700">A · Baseline</text>
+<text x="724" y="68" text-anchor="start" fill="#47615b" font-size="15" font-weight="400">8/10 correct</text>
+<rect x="874" y="29" width="12" height="12" rx="1" fill="#3556ad"/>
+<text x="894" y="41" text-anchor="start" fill="#3556ad" font-size="17" font-weight="700">B · Concise</text>
+<text x="894" y="68" text-anchor="start" fill="#47615b" font-size="15" font-weight="400">8/10 correct</text>
+<text x="32" y="122" text-anchor="start" fill="#47615b" font-size="15" font-weight="700">Question</text>
+<text x="250" y="102" text-anchor="start" fill="#47615b" font-size="15" font-weight="700">Elapsed seconds  ·  lower is faster</text>
+<text x="712" y="122" text-anchor="start" fill="#087966" font-size="15" font-weight="700">A   Time / grade</text>
+<text x="882" y="122" text-anchor="start" fill="#3556ad" font-size="15" font-weight="700">B   Time / grade</text>
+<rect x="15" y="140" width="1030" height="50" fill="#edf3ee"/>
+<rect x="15" y="240" width="1030" height="50" fill="#edf3ee"/>
+<rect x="15" y="340" width="1030" height="50" fill="#edf3ee"/>
+<rect x="15" y="440" width="1030" height="50" fill="#edf3ee"/>
+<rect x="15" y="540" width="1030" height="50" fill="#edf3ee"/>
+<text x="250" y="128" text-anchor="middle" fill="#47615b" font-size="14" font-weight="400">0</text>
+<path d="M250 140 V640" stroke="#d4dfd7"/>
+<text x="332" y="128" text-anchor="middle" fill="#47615b" font-size="14" font-weight="400">2.5</text>
+<path d="M332 140 V640" stroke="#d4dfd7"/>
+<text x="414" y="128" text-anchor="middle" fill="#47615b" font-size="14" font-weight="400">5</text>
+<path d="M414 140 V640" stroke="#d4dfd7"/>
+<text x="496" y="128" text-anchor="middle" fill="#47615b" font-size="14" font-weight="400">7.5</text>
+<path d="M496 140 V640" stroke="#d4dfd7"/>
+<text x="578" y="128" text-anchor="middle" fill="#47615b" font-size="14" font-weight="400">10</text>
+<path d="M578 140 V640" stroke="#d4dfd7"/>
+<text x="660" y="128" text-anchor="middle" fill="#47615b" font-size="14" font-weight="400">12.5</text>
+<path d="M660 140 V640" stroke="#d4dfd7"/>
+<text x="32" y="171" text-anchor="start" fill="#143d37" font-size="16" font-weight="400">pilot-seating</text>
+<path d="M395.63 158 L423.45 172" stroke="#8ba89f" stroke-width="2"/>
+<circle cx="395.63" cy="158" r="6" fill="#087966"/>
+<rect x="417.45" y="166" width="12" height="12" rx="1" fill="#3556ad"/>
+<text x="774" y="171" text-anchor="end" fill="#143d37" font-size="15" font-weight="400">4.440</text>
+<text x="786" y="171" text-anchor="start" fill="#087966" font-size="15" font-weight="700">pass</text>
+<text x="944" y="171" text-anchor="end" fill="#143d37" font-size="15" font-weight="400">5.288</text>
+<text x="956" y="171" text-anchor="start" fill="#087966" font-size="15" font-weight="700">pass</text>
+<text x="32" y="221" text-anchor="start" fill="#143d37" font-size="16" font-weight="400">pilot-discount</text>
+<path d="M336.85 208 L323.5 222" stroke="#8ba89f" stroke-width="2"/>
+<circle cx="336.85" cy="208" r="6" fill="#087966"/>
+<rect x="317.5" y="216" width="12" height="12" rx="1" fill="#3556ad"/>
+<text x="774" y="221" text-anchor="end" fill="#143d37" font-size="15" font-weight="400">2.648</text>
+<text x="786" y="221" text-anchor="start" fill="#087966" font-size="15" font-weight="700">pass</text>
+<text x="944" y="221" text-anchor="end" fill="#143d37" font-size="15" font-weight="400">2.241</text>
+<text x="956" y="221" text-anchor="start" fill="#ab3b16" font-size="15" font-weight="700">fail</text>
+<text x="32" y="271" text-anchor="start" fill="#143d37" font-size="16" font-weight="400">pilot-filter</text>
+<path d="M496.46 258 L514.76 272" stroke="#8ba89f" stroke-width="2"/>
+<circle cx="496.46" cy="258" r="6" fill="#087966"/>
+<rect x="508.76" y="266" width="12" height="12" rx="1" fill="#3556ad"/>
+<text x="774" y="271" text-anchor="end" fill="#143d37" font-size="15" font-weight="400">7.514</text>
+<text x="786" y="271" text-anchor="start" fill="#087966" font-size="15" font-weight="700">pass</text>
+<text x="944" y="271" text-anchor="end" fill="#143d37" font-size="15" font-weight="400">8.072</text>
+<text x="956" y="271" text-anchor="start" fill="#087966" font-size="15" font-weight="700">pass</text>
+<text x="32" y="321" text-anchor="start" fill="#143d37" font-size="16" font-weight="400">pilot-release</text>
+<path d="M304.55 308 L344.53 322" stroke="#8ba89f" stroke-width="2"/>
+<circle cx="304.55" cy="308" r="6" fill="#087966"/>
+<rect x="338.53" y="316" width="12" height="12" rx="1" fill="#3556ad"/>
+<text x="774" y="321" text-anchor="end" fill="#143d37" font-size="15" font-weight="400">1.663</text>
+<text x="786" y="321" text-anchor="start" fill="#087966" font-size="15" font-weight="700">pass</text>
+<text x="944" y="321" text-anchor="end" fill="#143d37" font-size="15" font-weight="400">2.882</text>
+<text x="956" y="321" text-anchor="start" fill="#087966" font-size="15" font-weight="700">pass</text>
+<text x="32" y="371" text-anchor="start" fill="#143d37" font-size="16" font-weight="400">pilot-rotate</text>
+<path d="M402.16 358 L482.16 372" stroke="#8ba89f" stroke-width="2"/>
+<circle cx="402.16" cy="358" r="6" fill="#087966"/>
+<rect x="476.16" y="366" width="12" height="12" rx="1" fill="#3556ad"/>
+<text x="774" y="371" text-anchor="end" fill="#143d37" font-size="15" font-weight="400">4.639</text>
+<text x="786" y="371" text-anchor="start" fill="#087966" font-size="15" font-weight="700">pass</text>
+<text x="944" y="371" text-anchor="end" fill="#143d37" font-size="15" font-weight="400">7.078</text>
+<text x="956" y="371" text-anchor="start" fill="#087966" font-size="15" font-weight="700">pass</text>
+<text x="32" y="421" text-anchor="start" fill="#143d37" font-size="16" font-weight="400">pilot-packs</text>
+<path d="M577.44 408 L463.86 422" stroke="#8ba89f" stroke-width="2"/>
+<circle cx="577.44" cy="408" r="6" fill="#087966"/>
+<rect x="457.86" y="416" width="12" height="12" rx="1" fill="#3556ad"/>
+<text x="774" y="421" text-anchor="end" fill="#143d37" font-size="15" font-weight="400">9.983</text>
+<text x="786" y="421" text-anchor="start" fill="#ab3b16" font-size="15" font-weight="700">fail</text>
+<text x="944" y="421" text-anchor="end" fill="#143d37" font-size="15" font-weight="400">6.520</text>
+<text x="956" y="421" text-anchor="start" fill="#087966" font-size="15" font-weight="700">pass</text>
+<text x="32" y="471" text-anchor="start" fill="#143d37" font-size="16" font-weight="400">pilot-remainder</text>
+<path d="M402.52 458 L410.82 472" stroke="#8ba89f" stroke-width="2"/>
+<circle cx="402.52" cy="458" r="6" fill="#087966"/>
+<rect x="404.82" y="466" width="12" height="12" rx="1" fill="#3556ad"/>
+<text x="774" y="471" text-anchor="end" fill="#143d37" font-size="15" font-weight="400">4.650</text>
+<text x="786" y="471" text-anchor="start" fill="#087966" font-size="15" font-weight="700">pass</text>
+<text x="944" y="471" text-anchor="end" fill="#143d37" font-size="15" font-weight="400">4.903</text>
+<text x="956" y="471" text-anchor="start" fill="#087966" font-size="15" font-weight="700">pass</text>
+<text x="32" y="521" text-anchor="start" fill="#143d37" font-size="16" font-weight="400">pilot-ledger</text>
+<path d="M345.12 508 L342.04 522" stroke="#8ba89f" stroke-width="2"/>
+<circle cx="345.12" cy="508" r="6" fill="#087966"/>
+<rect x="336.04" y="516" width="12" height="12" rx="1" fill="#3556ad"/>
+<text x="774" y="521" text-anchor="end" fill="#143d37" font-size="15" font-weight="400">2.900</text>
+<text x="786" y="521" text-anchor="start" fill="#087966" font-size="15" font-weight="700">pass</text>
+<text x="944" y="521" text-anchor="end" fill="#143d37" font-size="15" font-weight="400">2.806</text>
+<text x="956" y="521" text-anchor="start" fill="#087966" font-size="15" font-weight="700">pass</text>
+<text x="32" y="571" text-anchor="start" fill="#143d37" font-size="16" font-weight="400">pilot-bits</text>
+<path d="M652.1 558 L515.88 572" stroke="#8ba89f" stroke-width="2"/>
+<circle cx="652.1" cy="558" r="6" fill="#087966"/>
+<rect x="509.88" y="566" width="12" height="12" rx="1" fill="#3556ad"/>
+<text x="774" y="571" text-anchor="end" fill="#143d37" font-size="15" font-weight="400">12.259</text>
+<text x="786" y="571" text-anchor="start" fill="#ab3b16" font-size="15" font-weight="700">fail</text>
+<text x="944" y="571" text-anchor="end" fill="#143d37" font-size="15" font-weight="400">8.106</text>
+<text x="956" y="571" text-anchor="start" fill="#ab3b16" font-size="15" font-weight="700">fail</text>
+<text x="32" y="621" text-anchor="start" fill="#143d37" font-size="16" font-weight="400">pilot-logic</text>
+<path d="M383.3 608 L366.83 622" stroke="#8ba89f" stroke-width="2"/>
+<circle cx="383.3" cy="608" r="6" fill="#087966"/>
+<rect x="360.83" y="616" width="12" height="12" rx="1" fill="#3556ad"/>
+<text x="774" y="621" text-anchor="end" fill="#143d37" font-size="15" font-weight="400">4.064</text>
+<text x="786" y="621" text-anchor="start" fill="#087966" font-size="15" font-weight="700">pass</text>
+<text x="944" y="621" text-anchor="end" fill="#143d37" font-size="15" font-weight="400">3.562</text>
+<text x="956" y="621" text-anchor="start" fill="#087966" font-size="15" font-weight="700">pass</text>
+<text x="32" y="675" text-anchor="start" fill="#143d37" font-size="16" font-weight="700">Median time</text>
+<text x="250" y="675" text-anchor="start" fill="#47615b" font-size="15" font-weight="400">B reaches the time target at 70% of A or less.</text>
+<text x="712" y="675" text-anchor="start" fill="#087966" font-size="16" font-weight="700">4.5395 s</text>
+<text x="882" y="675" text-anchor="start" fill="#3556ad" font-size="16" font-weight="700">5.0955 s</text>
+<text x="32" y="706" text-anchor="start" fill="#47615b" font-size="15" font-weight="400">Each line joins the two runs for one question. Grades use exact final answers.</text>
+</g>
+</svg>

@@ -1,0 +1,242 @@
+[
+  {
+    "id": "poster-packs",
+    "category": "arithmetic",
+    "prompt": "A club needs 287 posters. It already has 39 usable posters. New posters come in packs of 12, and 2 posters in each new pack are unusable. How many whole packs must it buy at minimum? Give an integer.",
+    "answer": "25"
+  },
+  {
+    "id": "gallery-line",
+    "category": "logic",
+    "prompt": "Five prints A, B, C, D and E hang in a row. B is left of D. A is immediately right of B. E is two positions right of C. C is left of D. Give the full order from left to right as five uppercase letters without spaces.",
+    "answer": "BACDE"
+  },
+  {
+    "id": "odd-reverse",
+    "category": "transformation",
+    "prompt": "Take the letters at positions 1, 3, 5, 7 and 9 in RAINDROPS, numbering from the left starting at 1. Reverse just that extracted string. Give the uppercase result without spaces.",
+    "answer": "SODIR"
+  },
+  {
+    "id": "desk-transfer",
+    "category": "reading",
+    "prompt": "At opening, Elm holds the blue folder, Birch holds the red one and Pine holds the green one. Elm and Pine exchange folders. Then Birch and Elm trade the folders they currently hold. Pine goes on break without moving its folder. Which desk now holds the red folder? Return Elm, Birch or Pine.",
+    "answer": "Elm"
+  },
+  {
+    "id": "leap-crossing",
+    "category": "time",
+    "prompt": "A machine starts at 22:45 UTC on 2028-02-28 and runs for 27 hours 35 minutes. Give its UTC end date and time in the exact format YYYY-MM-DD HH:MM.",
+    "answer": "2028-03-01 02:20"
+  },
+  {
+    "id": "queue-rotations",
+    "category": "algorithms",
+    "prompt": "A queue starts ABCD with the front on the left. Rotate means move the front item to the back. Perform these actions in order: rotate, remove the front, add E at the back, rotate, remove the front. Give the remaining queue from front to back as uppercase letters without spaces.",
+    "answer": "AEC"
+  },
+  {
+    "id": "team-pairs",
+    "category": "counting",
+    "prompt": "Choose an unordered team of exactly 3 people from 7 distinct volunteers. Two particular volunteers cannot both be on the team. How many teams are possible? Give an integer.",
+    "answer": "30"
+  },
+  {
+    "id": "trimmed-median",
+    "category": "data",
+    "prompt": "Readings are 14, 6, 18, 9, 31, 12, 8, 25 and 21. Remove readings strictly above 24. Give the median of what remains as an integer.",
+    "answer": "12"
+  },
+  {
+    "id": "invoice-cents",
+    "category": "arithmetic",
+    "prompt": "An order has three lamps at 2400 cents each. Apply a 15% discount to the lamps, then add a 380-cent fee. Apply 8% tax to the entire discounted amount including the fee. Give the final total in cents as an integer.",
+    "answer": "7020"
+  },
+  {
+    "id": "label-truth",
+    "category": "logic",
+    "prompt": "A bead is in exactly one of boxes A, B, C or D. Exactly three labels are true. A says the bead is not in A. B says it is in D. C says it is in A or B. D says it is not in B. Give the single uppercase letter of the box containing the bead.",
+    "answer": "D"
+  },
+  {
+    "id": "stable-uniques",
+    "category": "transformation",
+    "prompt": "From TERRARIUM remove all occurrences of every letter that appears more than once. Keep the other letters in their original order. Return the resulting uppercase string without spaces.",
+    "answer": "TEAIUM"
+  },
+  {
+    "id": "signed-version",
+    "category": "reading",
+    "prompt": "The studio uses the newest signed plan, ignoring drafts even when newer. Plans are listed by version, not date. Plan C was signed May 8, Plan A signed May 12, Plan D drafted May 15 and Plan B signed May 10, all in the same year. Which plan should be used? Give its uppercase letter only.",
+    "answer": "A"
+  },
+  {
+    "id": "offset-date",
+    "category": "time",
+    "prompt": "When it is 2031-11-04 01:15 in a fixed UTC+05:30 zone, what is the local date and time in a fixed UTC-04:00 zone? Use the exact format YYYY-MM-DD HH:MM.",
+    "answer": "2031-11-03 15:45"
+  },
+  {
+    "id": "modular-update",
+    "category": "algorithms",
+    "prompt": "Start x at 5. For each integer i from 1 through 6 in increasing order, replace x with the remainder when 3x + i is divided by 17. Give the final x as a single integer.",
+    "answer": "6"
+  },
+  {
+    "id": "separated-ones",
+    "category": "counting",
+    "prompt": "How many length-8 binary strings have exactly three ones with no two ones adjacent? Leading zeroes are allowed. Give an integer.",
+    "answer": "20"
+  },
+  {
+    "id": "sales-ties",
+    "category": "data",
+    "prompt": "Sales rows are (store, quantity, price per unit): (A,8,4), (B,7,5), (C,4,9), (A,3,6), (B,6,3), (C,2,7). Rank stores by total revenue from highest to lowest, breaking ties alphabetically. Give three uppercase letters without spaces.",
+    "answer": "BAC"
+  },
+  {
+    "id": "tank-shift",
+    "category": "arithmetic",
+    "prompt": "A tank holds 180 liters initially. For 12 minutes, 7 liters enter and 4 liters leave each minute. For the next 9 minutes the inlet stops and the outlet continues at 4 liters per minute. Then one third of the remaining water is removed. How many liters are left? Give an integer.",
+    "answer": "120"
+  },
+  {
+    "id": "circular-seats",
+    "category": "logic",
+    "prompt": "A, B, C, D, E and F occupy six equally spaced seats around a circle. B sits immediately clockwise from D. E is directly opposite F. C is two seats clockwise from B. E sits immediately clockwise from A. Starting with A, give the clockwise order as six uppercase letters without spaces.",
+    "answer": "AEDBFC"
+  },
+  {
+    "id": "rotate-slice",
+    "category": "transformation",
+    "prompt": "Rotate MAPLEWOOD right by three letters, moving the final three letters to the front as a block. In the rotated string, reverse positions 2 through 6 inclusive, counting from 1 at the left. Give the full uppercase string without spaces.",
+    "answer": "OPAMDOLEW"
+  },
+  {
+    "id": "parcel-policy",
+    "category": "reading",
+    "prompt": "Sorting policy: a parcel marked fragile always goes to Bay X. Of the rest, those heavier than 5 kg go to Bay Y, and all others to Bay Z. Parcels are P (5 kg), Q (7 kg, fragile), R (5.1 kg), S (9 kg), T (3 kg, fragile). Only explicitly marked parcels are fragile. Which parcels go to Bay Y? Give their uppercase letters in alphabetical order without spaces.",
+    "answer": "RS"
+  },
+  {
+    "id": "open-days",
+    "category": "time",
+    "prompt": "A desk opens Monday through Friday, except it closes on Monday 2026-05-25. What is the seventh open day strictly after Friday 2026-05-22? Use YYYY-MM-DD.",
+    "answer": "2026-06-03"
+  },
+  {
+    "id": "directed-distance",
+    "category": "algorithms",
+    "prompt": "The only directed edges and costs are A to B 7, A to C 3, B to D 2, B to E 10, C to B 1, C to D 8, C to E 11 and D to E 3. Give the minimum total cost from A to E as an integer.",
+    "answer": "9"
+  },
+  {
+    "id": "blocked-point",
+    "category": "counting",
+    "prompt": "A path starts at (0,0) and ends at (5,4). Each step is one unit right or one unit up. How many paths avoid the point (2,2)? Give an integer.",
+    "answer": "66"
+  },
+  {
+    "id": "window-start",
+    "category": "data",
+    "prompt": "For the sequence 4, 9, 2, 6, 5, 3, 8, 1, 7, find the largest sum of four consecutive entries. Give only the starting position of the earliest window attaining that sum, as an integer counting from 1.",
+    "answer": "2"
+  },
+  {
+    "id": "tiered-charge",
+    "category": "arithmetic",
+    "prompt": "A service charges a fixed 430 cents plus 12 cents each for the first 80 units, 9 cents each for the next 120 units and 6 cents each after that. A single credit of 185 cents is then subtracted. Give the total in cents for 247 units as an integer.",
+    "answer": "2567"
+  },
+  {
+    "id": "card-digits",
+    "category": "logic",
+    "prompt": "A, B, C and D each hold a different digit from 1 through 4. A and B sum to 5. C is 2 greater than A. D is less than C but greater than A. Give the digits held by A, B, C and D in that order with no separators.",
+    "answer": "1432"
+  },
+  {
+    "id": "run-encoding",
+    "category": "transformation",
+    "prompt": "Encode BBBAACCCCBBA by replacing each maximal run of identical letters with the uppercase letter followed by the decimal length of the run, including lengths of 1. Give the encoding without spaces.",
+    "answer": "B3A2C4B2A1"
+  },
+  {
+    "id": "reservation-log",
+    "category": "reading",
+    "prompt": "The room is initially unassigned. Read this log in order: K books, J tries to book, K cancels, L books, J cancels, M tries to book. A booking attempt succeeds only when the room is unassigned. A cancellation takes effect only for the current holder. There is no waiting list. Give the final holder as a single uppercase letter.",
+    "answer": "L"
+  },
+  {
+    "id": "flashing-lights",
+    "category": "time",
+    "prompt": "Three lights flash together at 08:13:20. They flash every 18, 24 and 30 seconds respectively. At what time do they next all flash together? Give HH:MM:SS on a 24-hour clock.",
+    "answer": "08:19:20"
+  },
+  {
+    "id": "bubble-passes",
+    "category": "algorithms",
+    "prompt": "Start with the list 11,4,12,7,3,9. A pass visits adjacent pairs left to right from positions (1,2) through (5,6), swapping a pair immediately if its left number is greater. Perform exactly two full passes. Return all six numbers in order separated by commas with no spaces.",
+    "answer": "4,7,3,9,11,12"
+  },
+  {
+    "id": "two-divisors",
+    "category": "counting",
+    "prompt": "How many integers from 1 through 150 inclusive are divisible by exactly one of 4, 6 and 9? Give an integer.",
+    "answer": "42"
+  },
+  {
+    "id": "paired-sum",
+    "category": "data",
+    "prompt": "The list is 2, 5, 4, 9, 8, 2, 7, 6, 3, 5. Count all index pairs (i,j) with i less than j whose two values sum to 10. Equal values at different positions count separately. Give an integer.",
+    "answer": "5"
+  },
+  {
+    "id": "weighted-average",
+    "category": "arithmetic",
+    "prompt": "A class of 18 students has an average score of 74. A second class of 12 has an average of 84. Two scores, 60 and 72, are removed from the combined group. Give the new average rounded to exactly two decimal places.",
+    "answer": "78.86"
+  },
+  {
+    "id": "remainder-lock",
+    "category": "logic",
+    "prompt": "Find the two-digit positive integer whose remainder on division by 7 is 2, whose remainder on division by 5 is 4, and whose tens digit is less than its ones digit. Give the integer.",
+    "answer": "79"
+  },
+  {
+    "id": "letter-zip",
+    "category": "transformation",
+    "prompt": "Reverse BRICK. Now interleave CLOUD and the reversed word, taking one letter alternately from each, starting with CLOUD and preserving the current order in each word. Return the full uppercase string without spaces.",
+    "answer": "CKLCOIURDB"
+  },
+  {
+    "id": "editor-picks",
+    "category": "reading",
+    "prompt": "Only articles tagged both local and arts qualify. The editor picks the qualifying article with the fewest words, breaking ties in favor of the earlier submission. A has local and arts, 340 words, submitted at 10:20. B has local only, 210 words, at 09:15. C has arts and local, 340 words, at 10:05. D has arts only, 200 words, at 08:30. All times are on the same day. Give the chosen uppercase letter.",
+    "answer": "C"
+  },
+  {
+    "id": "shift-breaks",
+    "category": "time",
+    "prompt": "A worker clocks in at 21:38 and clocks out at 06:12 the next morning. Unpaid breaks run from 23:49 to 00:16 and from 03:25 to 03:42. No clock changes occur. How many paid minutes are there? Give an integer.",
+    "answer": "470"
+  },
+  {
+    "id": "postfix-stack",
+    "category": "algorithms",
+    "prompt": "Evaluate the postfix expression 8 3 2 * + 5 - 4 *. Push each number. For each operator, pop b then a and push a operator b. Give the final integer.",
+    "answer": "36"
+  },
+  {
+    "id": "vowel-spacing",
+    "category": "counting",
+    "prompt": "How many distinct arrangements of all letters of BANANA have no two A letters adjacent? Treat repeated copies of the same letter as identical. Give an integer.",
+    "answer": "12"
+  },
+  {
+    "id": "distinct-gap",
+    "category": "data",
+    "prompt": "Readings in order are 22, 19, 22, 17, 16, 20, 19, 18, 15, 17, 18. For each repeated reading, subtract its first position from its last position. Which repeated reading has the largest difference? Return the reading itself as an integer.",
+    "answer": "17"
+  }
+]

@@ -1,0 +1,434 @@
+[
+  {
+    "task_id": "poster-packs",
+    "arm": "A",
+    "repeat": 1,
+    "seconds": 2.215,
+    "correct": true,
+    "status": "ok"
+  },
+  {
+    "task_id": "poster-packs",
+    "arm": "B",
+    "repeat": 1,
+    "seconds": 4.026,
+    "correct": true,
+    "status": "ok"
+  },
+  {
+    "task_id": "gallery-line",
+    "arm": "B",
+    "repeat": 1,
+    "seconds": 8.285,
+    "correct": true,
+    "status": "ok"
+  },
+  {
+    "task_id": "gallery-line",
+    "arm": "A",
+    "repeat": 1,
+    "seconds": 5.881,
+    "correct": true,
+    "status": "ok"
+  },
+  {
+    "task_id": "odd-reverse",
+    "arm": "A",
+    "repeat": 1,
+    "seconds": 2.885,
+    "correct": true,
+    "status": "ok"
+  },
+  {
+    "task_id": "odd-reverse",
+    "arm": "B",
+    "repeat": 1,
+    "seconds": 3.985,
+    "correct": true,
+    "status": "ok"
+  },
+  {
+    "task_id": "desk-transfer",
+    "arm": "B",
+    "repeat": 1,
+    "seconds": 4.002,
+    "correct": true,
+    "status": "ok"
+  },
+  {
+    "task_id": "desk-transfer",
+    "arm": "A",
+    "repeat": 1,
+    "seconds": 2.89,
+    "correct": false,
+    "status": "ok"
+  },
+  {
+    "task_id": "leap-crossing",
+    "arm": "A",
+    "repeat": 1,
+    "seconds": 3.658,
+    "correct": true,
+    "status": "ok"
+  },
+  {
+    "task_id": "leap-crossing",
+    "arm": "B",
+    "repeat": 1,
+    "seconds": 2.269,
+    "correct": true,
+    "status": "ok"
+  },
+  {
+    "task_id": "queue-rotations",
+    "arm": "B",
+    "repeat": 1,
+    "seconds": 3.431,
+    "correct": true,
+    "status": "ok"
+  },
+  {
+    "task_id": "queue-rotations",
+    "arm": "A",
+    "repeat": 1,
+    "seconds": 4.08,
+    "correct": true,
+    "status": "ok"
+  },
+  {
+    "task_id": "team-pairs",
+    "arm": "A",
+    "repeat": 1,
+    "seconds": 2.296,
+    "correct": true,
+    "status": "ok"
+  },
+  {
+    "task_id": "team-pairs",
+    "arm": "B",
+    "repeat": 1,
+    "seconds": 3.361,
+    "correct": true,
+    "status": "ok"
+  },
+  {
+    "task_id": "trimmed-median",
+    "arm": "B",
+    "repeat": 1,
+    "seconds": 3.447,
+    "correct": true,
+    "status": "ok"
+  },
+  {
+    "task_id": "trimmed-median",
+    "arm": "A",
+    "repeat": 1,
+    "seconds": 2.227,
+    "correct": true,
+    "status": "ok"
+  },
+  {
+    "task_id": "invoice-cents",
+    "arm": "A",
+    "repeat": 1,
+    "seconds": 3.176,
+    "correct": true,
+    "status": "ok"
+  },
+  {
+    "task_id": "invoice-cents",
+    "arm": "B",
+    "repeat": 1,
+    "seconds": 4.066,
+    "correct": true,
+    "status": "ok"
+  },
+  {
+    "task_id": "label-truth",
+    "arm": "B",
+    "repeat": 1,
+    "seconds": 4.508,
+    "correct": true,
+    "status": "ok"
+  },
+  {
+    "task_id": "label-truth",
+    "arm": "A",
+    "repeat": 1,
+    "seconds": 4.073,
+    "correct": true,
+    "status": "ok"
+  },
+  {
+    "task_id": "stable-uniques",
+    "arm": "A",
+    "repeat": 1,
+    "seconds": 2.874,
+    "correct": true,
+    "status": "ok"
+  },
+  {
+    "task_id": "stable-uniques",
+    "arm": "B",
+    "repeat": 1,
+    "seconds": 3.563,
+    "correct": true,
+    "status": "ok"
+  },
+  {
+    "task_id": "signed-version",
+    "arm": "B",
+    "repeat": 1,
+    "seconds": 2.254,
+    "correct": true,
+    "status": "ok"
+  },
+  {
+    "task_id": "signed-version",
+    "arm": "A",
+    "repeat": 1,
+    "seconds": 2.766,
+    "correct": true,
+    "status": "ok"
+  },
+  {
+    "task_id": "offset-date",
+    "arm": "A",
+    "repeat": 1,
+    "seconds": 2.849,
+    "correct": true,
+    "status": "ok"
+  },
+  {
+    "task_id": "offset-date",
+    "arm": "B",
+    "repeat": 1,
+    "seconds": 2.228,
+    "correct": true,
+    "status": "ok"
+  },
+  {
+    "task_id": "modular-update",
+    "arm": "B",
+    "repeat": 1,
+    "seconds": 3.429,
+    "correct": true,
+    "status": "ok"
+  },
+  {
+    "task_id": "modular-update",
+    "arm": "A",
+    "repeat": 1,
+    "seconds": 3.389,
+    "correct": true,
+    "status": "ok"
+  },
+  {
+    "task_id": "separated-ones",
+    "arm": "A",
+    "repeat": 1,
+    "seconds": 3.489,
+    "correct": true,
+    "status": "ok"
+  },
+  {
+    "task_id": "separated-ones",
+    "arm": "B",
+    "repeat": 1,
+    "seconds": 3.392,
+    "correct": true,
+    "status": "ok"
+  },
+  {
+    "task_id": "sales-ties",
+    "arm": "B",
+    "repeat": 1,
+    "seconds": 4.079,
+    "correct": true,
+    "status": "ok"
+  },
+  {
+    "task_id": "sales-ties",
+    "arm": "A",
+    "repeat": 1,
+    "seconds": 3.5,
+    "correct": true,
+    "status": "ok"
+  },
+  {
+    "task_id": "tank-shift",
+    "arm": "A",
+    "repeat": 1,
+    "seconds": 6.57,
+    "correct": true,
+    "status": "ok"
+  },
+  {
+    "task_id": "tank-shift",
+    "arm": "B",
+    "repeat": 1,
+    "seconds": 3.378,
+    "correct": true,
+    "status": "ok"
+  },
+  {
+    "task_id": "circular-seats",
+    "arm": "B",
+    "repeat": 1,
+    "seconds": 5.229,
+    "correct": true,
+    "status": "ok"
+  },
+  {
+    "task_id": "circular-seats",
+    "arm": "A",
+    "repeat": 1,
+    "seconds": 7.701,
+    "correct": true,
+    "status": "ok"
+  },
+  {
+    "task_id": "rotate-slice",
+    "arm": "A",
+    "repeat": 1,
+    "seconds": 4.739,
+    "correct": true,
+    "status": "ok"
+  },
+  {
+    "task_id": "rotate-slice",
+    "arm": "B",
+    "repeat": 1,
+    "seconds": 5.299,
+    "correct": true,
+    "status": "ok"
+  },
+  {
+    "task_id": "parcel-policy",
+    "arm": "B",
+    "repeat": 1,
+    "seconds": 3.493,
+    "correct": true,
+    "status": "ok"
+  },
+  {
+    "task_id": "parcel-policy",
+    "arm": "A",
+    "repeat": 1,
+    "seconds": 2.305,
+    "correct": true,
+    "status": "ok"
+  },
+  {
+    "task_id": "open-days",
+    "arm": "A",
+    "repeat": 1,
+    "seconds": 3.541,
+    "correct": true,
+    "status": "ok"
+  },
+  {
+    "task_id": "open-days",
+    "arm": "B",
+    "repeat": 1,
+    "seconds": 4.048,
+    "correct": true,
+    "status": "ok"
+  },
+  {
+    "task_id": "directed-distance",
+    "arm": "B",
+    "repeat": 1,
+    "seconds": 3.445,
+    "correct": true,
+    "status": "ok"
+  },
+  {
+    "task_id": "directed-distance",
+    "arm": "A",
+    "repeat": 1,
+    "seconds": 3.48,
+    "correct": true,
+    "status": "ok"
+  },
+  {
+    "task_id": "blocked-point",
+    "arm": "A",
+    "repeat": 1,
+    "seconds": 2.612,
+    "correct": true,
+    "status": "ok"
+  },
+  {
+    "task_id": "blocked-point",
+    "arm": "B",
+    "repeat": 1,
+    "seconds": 4.086,
+    "correct": true,
+    "status": "ok"
+  },
+  {
+    "task_id": "window-start",
+    "arm": "B",
+    "repeat": 1,
+    "seconds": 3.464,
+    "correct": true,
+    "status": "ok"
+  },
+  {
+    "task_id": "window-start",
+    "arm": "A",
+    "repeat": 1,
+    "seconds": 4.055,
+    "correct": true,
+    "status": "ok"
+  },
+  {
+    "task_id": "tiered-charge",
+    "arm": "A",
+    "repeat": 1,
+    "seconds": 2.813,
+    "correct": true,
+    "status": "ok"
+  },
+  {
+    "task_id": "tiered-charge",
+    "arm": "B",
+    "repeat": 1,
+    "seconds": 3.353,
+    "correct": true,
+    "status": "ok"
+  },
+  {
+    "task_id": "card-digits",
+    "arm": "B",
+    "repeat": 1,
+    "seconds": 4.09,
+    "correct": true,
+    "status": "ok"
+  },
+  {
+    "task_id": "card-digits",
+    "arm": "A",
+    "repeat": 1,
+    "seconds": 4.128,
+    "correct": true,
+    "status": "ok"
+  },
+  {
+    "task_id": "run-encoding",
+    "arm": "A",
+    "repeat": 1,
+    "seconds": 2.755,
+    "correct": false,
+    "status": "ok"
+  },
+  {
+    "task_id": "run-encoding",
+    "arm": "B",
+    "repeat": 1,
+    "seconds": 3.368,
+    "correct": true,
+    "status": "ok"
+  }
+]

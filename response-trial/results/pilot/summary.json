@@ -1,0 +1,25 @@
+{
+  "n_pairs": 10,
+  "a_median": 4.5395,
+  "b_median": 5.0954999999999995,
+  "a_failures": 2,
+  "b_failures": 2,
+  "time_reduction": -0.12248044938869901,
+  "error_reduction": 0.0,
+  "n_tasks": 10,
+  "errors": 0,
+  "time_ci": [
+    -0.4656175899978442,
+    0.1341372806766875
+  ],
+  "error_ci": null,
+  "deck": "pilot",
+  "deck_size": 10,
+  "complete": true,
+  "target": 0.3,
+  "bootstrap_draws": 5000,
+  "bootstrap_seed": 1701,
+  "time_assessment": "Below target in this sample",
+  "error_assessment": "Below target in this sample",
+  "both_supported": false
+}

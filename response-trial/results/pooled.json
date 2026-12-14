@@ -1,0 +1,19 @@
+{
+  "n_pairs": 37,
+  "a_median": 3.489,
+  "b_median": 3.563,
+  "a_failures": 4,
+  "b_failures": 2,
+  "time_reduction": -0.021209515620521723,
+  "error_reduction": 0.5,
+  "n_tasks": 37,
+  "errors": 0,
+  "time_ci": [
+    -0.2745591939546599,
+    0.12157829839704067
+  ],
+  "error_ci": [
+    -1.0,
+    1.0
+  ]
+}

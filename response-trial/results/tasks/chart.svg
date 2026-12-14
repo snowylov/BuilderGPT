@@ -1,0 +1,266 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 1580" width="1060" height="1580" role="img" aria-labelledby="title desc">
+<title id="title">Elapsed seconds and correctness by task</title>
+<desc id="desc">Main deck · 27 of 40 pairs · partial. Circles show A. Squares show B. Shorter times lie to the left.</desc>
+<rect width="100%" height="100%" rx="16" fill="#fbfcf8"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="32" y="40" text-anchor="start" fill="#143d37" font-size="27" font-weight="700">Elapsed time and correctness</text>
+<text x="32" y="69" text-anchor="start" fill="#47615b" font-size="16" font-weight="400">Main deck · 27 of 40 pairs · partial</text>
+<circle cx="710" cy="35" r="6" fill="#087966"/>
+<text x="724" y="41" text-anchor="start" fill="#087966" font-size="17" font-weight="700">A · Baseline</text>
+<text x="724" y="68" text-anchor="start" fill="#47615b" font-size="15" font-weight="400">25/27 correct</text>
+<rect x="874" y="29" width="12" height="12" rx="1" fill="#3556ad"/>
+<text x="894" y="41" text-anchor="start" fill="#3556ad" font-size="17" font-weight="700">B · Concise</text>
+<text x="894" y="68" text-anchor="start" fill="#47615b" font-size="15" font-weight="400">27/27 correct</text>
+<text x="32" y="122" text-anchor="start" fill="#47615b" font-size="15" font-weight="700">Question</text>
+<text x="250" y="102" text-anchor="start" fill="#47615b" font-size="15" font-weight="700">Elapsed seconds  ·  lower is faster</text>
+<text x="712" y="122" text-anchor="start" fill="#087966" font-size="15" font-weight="700">A   Time / grade</text>
+<text x="882" y="122" text-anchor="start" fill="#3556ad" font-size="15" font-weight="700">B   Time / grade</text>
+<rect x="15" y="140" width="1030" height="50" fill="#edf3ee"/>
+<rect x="15" y="240" width="1030" height="50" fill="#edf3ee"/>
+<rect x="15" y="340" width="1030" height="50" fill="#edf3ee"/>
+<rect x="15" y="440" width="1030" height="50" fill="#edf3ee"/>
+<rect x="15" y="540" width="1030" height="50" fill="#edf3ee"/>
+<rect x="15" y="640" width="1030" height="50" fill="#edf3ee"/>
+<rect x="15" y="740" width="1030" height="50" fill="#edf3ee"/>
+<rect x="15" y="840" width="1030" height="50" fill="#edf3ee"/>
+<rect x="15" y="940" width="1030" height="50" fill="#edf3ee"/>
+<rect x="15" y="1040" width="1030" height="50" fill="#edf3ee"/>
+<rect x="15" y="1140" width="1030" height="50" fill="#edf3ee"/>
+<rect x="15" y="1240" width="1030" height="50" fill="#edf3ee"/>
+<rect x="15" y="1340" width="1030" height="50" fill="#edf3ee"/>
+<rect x="15" y="1440" width="1030" height="50" fill="#edf3ee"/>
+<text x="250" y="128" text-anchor="middle" fill="#47615b" font-size="14" font-weight="400">0</text>
+<path d="M250 140 V1490" stroke="#d4dfd7"/>
+<text x="332" y="128" text-anchor="middle" fill="#47615b" font-size="14" font-weight="400">2</text>
+<path d="M332 140 V1490" stroke="#d4dfd7"/>
+<text x="414" y="128" text-anchor="middle" fill="#47615b" font-size="14" font-weight="400">4</text>
+<path d="M414 140 V1490" stroke="#d4dfd7"/>
+<text x="496" y="128" text-anchor="middle" fill="#47615b" font-size="14" font-weight="400">6</text>
+<path d="M496 140 V1490" stroke="#d4dfd7"/>
+<text x="578" y="128" text-anchor="middle" fill="#47615b" font-size="14" font-weight="400">8</text>
+<path d="M578 140 V1490" stroke="#d4dfd7"/>
+<text x="660" y="128" text-anchor="middle" fill="#47615b" font-size="14" font-weight="400">10</text>
+<path d="M660 140 V1490" stroke="#d4dfd7"/>
+<text x="32" y="171" text-anchor="start" fill="#143d37" font-size="16" font-weight="400">poster-packs</text>
+<path d="M340.81 158 L415.07 172" stroke="#8ba89f" stroke-width="2"/>
+<circle cx="340.81" cy="158" r="6" fill="#087966"/>
+<rect x="409.07" y="166" width="12" height="12" rx="1" fill="#3556ad"/>
+<text x="774" y="171" text-anchor="end" fill="#143d37" font-size="15" font-weight="400">2.215</text>
+<text x="786" y="171" text-anchor="start" fill="#087966" font-size="15" font-weight="700">pass</text>
+<text x="944" y="171" text-anchor="end" fill="#143d37" font-size="15" font-weight="400">4.026</text>
+<text x="956" y="171" text-anchor="start" fill="#087966" font-size="15" font-weight="700">pass</text>
+<text x="32" y="221" text-anchor="start" fill="#143d37" font-size="16" font-weight="400">gallery-line</text>
+<path d="M491.12 208 L589.68 222" stroke="#8ba89f" stroke-width="2"/>
+<circle cx="491.12" cy="208" r="6" fill="#087966"/>
+<rect x="583.68" y="216" width="12" height="12" rx="1" fill="#3556ad"/>
+<text x="774" y="221" text-anchor="end" fill="#143d37" font-size="15" font-weight="400">5.881</text>
+<text x="786" y="221" text-anchor="start" fill="#087966" font-size="15" font-weight="700">pass</text>
+<text x="944" y="221" text-anchor="end" fill="#143d37" font-size="15" font-weight="400">8.285</text>
+<text x="956" y="221" text-anchor="start" fill="#087966" font-size="15" font-weight="700">pass</text>
+<text x="32" y="271" text-anchor="start" fill="#143d37" font-size="16" font-weight="400">odd-reverse</text>
+<path d="M368.28 258 L413.38 272" stroke="#8ba89f" stroke-width="2"/>
+<circle cx="368.28" cy="258" r="6" fill="#087966"/>
+<rect x="407.38" y="266" width="12" height="12" rx="1" fill="#3556ad"/>
+<text x="774" y="271" text-anchor="end" fill="#143d37" font-size="15" font-weight="400">2.885</text>
+<text x="786" y="271" text-anchor="start" fill="#087966" font-size="15" font-weight="700">pass</text>
+<text x="944" y="271" text-anchor="end" fill="#143d37" font-size="15" font-weight="400">3.985</text>
+<text x="956" y="271" text-anchor="start" fill="#087966" font-size="15" font-weight="700">pass</text>
+<text x="32" y="321" text-anchor="start" fill="#143d37" font-size="16" font-weight="400">desk-transfer</text>
+<path d="M368.49 308 L414.08 322" stroke="#8ba89f" stroke-width="2"/>
+<circle cx="368.49" cy="308" r="6" fill="#087966"/>
+<rect x="408.08" y="316" width="12" height="12" rx="1" fill="#3556ad"/>
+<text x="774" y="321" text-anchor="end" fill="#143d37" font-size="15" font-weight="400">2.890</text>
+<text x="786" y="321" text-anchor="start" fill="#ab3b16" font-size="15" font-weight="700">fail</text>
+<text x="944" y="321" text-anchor="end" fill="#143d37" font-size="15" font-weight="400">4.002</text>
+<text x="956" y="321" text-anchor="start" fill="#087966" font-size="15" font-weight="700">pass</text>
+<text x="32" y="371" text-anchor="start" fill="#143d37" font-size="16" font-weight="400">leap-crossing</text>
+<path d="M399.98 358 L343.03 372" stroke="#8ba89f" stroke-width="2"/>
+<circle cx="399.98" cy="358" r="6" fill="#087966"/>
+<rect x="337.03" y="366" width="12" height="12" rx="1" fill="#3556ad"/>
+<text x="774" y="371" text-anchor="end" fill="#143d37" font-size="15" font-weight="400">3.658</text>
+<text x="786" y="371" text-anchor="start" fill="#087966" font-size="15" font-weight="700">pass</text>
+<text x="944" y="371" text-anchor="end" fill="#143d37" font-size="15" font-weight="400">2.269</text>
+<text x="956" y="371" text-anchor="start" fill="#087966" font-size="15" font-weight="700">pass</text>
+<text x="32" y="421" text-anchor="start" fill="#143d37" font-size="16" font-weight="400">queue-rotations</text>
+<path d="M417.28 408 L390.67 422" stroke="#8ba89f" stroke-width="2"/>
+<circle cx="417.28" cy="408" r="6" fill="#087966"/>
+<rect x="384.67" y="416" width="12" height="12" rx="1" fill="#3556ad"/>
+<text x="774" y="421" text-anchor="end" fill="#143d37" font-size="15" font-weight="400">4.080</text>
+<text x="786" y="421" text-anchor="start" fill="#087966" font-size="15" font-weight="700">pass</text>
+<text x="944" y="421" text-anchor="end" fill="#143d37" font-size="15" font-weight="400">3.431</text>
+<text x="956" y="421" text-anchor="start" fill="#087966" font-size="15" font-weight="700">pass</text>
+<text x="32" y="471" text-anchor="start" fill="#143d37" font-size="16" font-weight="400">team-pairs</text>
+<path d="M344.14 458 L387.8 472" stroke="#8ba89f" stroke-width="2"/>
+<circle cx="344.14" cy="458" r="6" fill="#087966"/>
+<rect x="381.8" y="466" width="12" height="12" rx="1" fill="#3556ad"/>
+<text x="774" y="471" text-anchor="end" fill="#143d37" font-size="15" font-weight="400">2.296</text>
+<text x="786" y="471" text-anchor="start" fill="#087966" font-size="15" font-weight="700">pass</text>
+<text x="944" y="471" text-anchor="end" fill="#143d37" font-size="15" font-weight="400">3.361</text>
+<text x="956" y="471" text-anchor="start" fill="#087966" font-size="15" font-weight="700">pass</text>
+<text x="32" y="521" text-anchor="start" fill="#143d37" font-size="16" font-weight="400">trimmed-median</text>
+<path d="M341.31 508 L391.33 522" stroke="#8ba89f" stroke-width="2"/>
+<circle cx="341.31" cy="508" r="6" fill="#087966"/>
+<rect x="385.33" y="516" width="12" height="12" rx="1" fill="#3556ad"/>
+<text x="774" y="521" text-anchor="end" fill="#143d37" font-size="15" font-weight="400">2.227</text>
+<text x="786" y="521" text-anchor="start" fill="#087966" font-size="15" font-weight="700">pass</text>
+<text x="944" y="521" text-anchor="end" fill="#143d37" font-size="15" font-weight="400">3.447</text>
+<text x="956" y="521" text-anchor="start" fill="#087966" font-size="15" font-weight="700">pass</text>
+<text x="32" y="571" text-anchor="start" fill="#143d37" font-size="16" font-weight="400">invoice-cents</text>
+<path d="M380.22 558 L416.71 572" stroke="#8ba89f" stroke-width="2"/>
+<circle cx="380.22" cy="558" r="6" fill="#087966"/>
+<rect x="410.71" y="566" width="12" height="12" rx="1" fill="#3556ad"/>
+<text x="774" y="571" text-anchor="end" fill="#143d37" font-size="15" font-weight="400">3.176</text>
+<text x="786" y="571" text-anchor="start" fill="#087966" font-size="15" font-weight="700">pass</text>
+<text x="944" y="571" text-anchor="end" fill="#143d37" font-size="15" font-weight="400">4.066</text>
+<text x="956" y="571" text-anchor="start" fill="#087966" font-size="15" font-weight="700">pass</text>
+<text x="32" y="621" text-anchor="start" fill="#143d37" font-size="16" font-weight="400">label-truth</text>
+<path d="M416.99 608 L434.83 622" stroke="#8ba89f" stroke-width="2"/>
+<circle cx="416.99" cy="608" r="6" fill="#087966"/>
+<rect x="428.83" y="616" width="12" height="12" rx="1" fill="#3556ad"/>
+<text x="774" y="621" text-anchor="end" fill="#143d37" font-size="15" font-weight="400">4.073</text>
+<text x="786" y="621" text-anchor="start" fill="#087966" font-size="15" font-weight="700">pass</text>
+<text x="944" y="621" text-anchor="end" fill="#143d37" font-size="15" font-weight="400">4.508</text>
+<text x="956" y="621" text-anchor="start" fill="#087966" font-size="15" font-weight="700">pass</text>
+<text x="32" y="671" text-anchor="start" fill="#143d37" font-size="16" font-weight="400">stable-uniques</text>
+<path d="M367.83 658 L396.08 672" stroke="#8ba89f" stroke-width="2"/>
+<circle cx="367.83" cy="658" r="6" fill="#087966"/>
+<rect x="390.08" y="666" width="12" height="12" rx="1" fill="#3556ad"/>
+<text x="774" y="671" text-anchor="end" fill="#143d37" font-size="15" font-weight="400">2.874</text>
+<text x="786" y="671" text-anchor="start" fill="#087966" font-size="15" font-weight="700">pass</text>
+<text x="944" y="671" text-anchor="end" fill="#143d37" font-size="15" font-weight="400">3.563</text>
+<text x="956" y="671" text-anchor="start" fill="#087966" font-size="15" font-weight="700">pass</text>
+<text x="32" y="721" text-anchor="start" fill="#143d37" font-size="16" font-weight="400">signed-version</text>
+<path d="M363.41 708 L342.41 722" stroke="#8ba89f" stroke-width="2"/>
+<circle cx="363.41" cy="708" r="6" fill="#087966"/>
+<rect x="336.41" y="716" width="12" height="12" rx="1" fill="#3556ad"/>
+<text x="774" y="721" text-anchor="end" fill="#143d37" font-size="15" font-weight="400">2.766</text>
+<text x="786" y="721" text-anchor="start" fill="#087966" font-size="15" font-weight="700">pass</text>
+<text x="944" y="721" text-anchor="end" fill="#143d37" font-size="15" font-weight="400">2.254</text>
+<text x="956" y="721" text-anchor="start" fill="#087966" font-size="15" font-weight="700">pass</text>
+<text x="32" y="771" text-anchor="start" fill="#143d37" font-size="16" font-weight="400">offset-date</text>
+<path d="M366.81 758 L341.35 772" stroke="#8ba89f" stroke-width="2"/>
+<circle cx="366.81" cy="758" r="6" fill="#087966"/>
+<rect x="335.35" y="766" width="12" height="12" rx="1" fill="#3556ad"/>
+<text x="774" y="771" text-anchor="end" fill="#143d37" font-size="15" font-weight="400">2.849</text>
+<text x="786" y="771" text-anchor="start" fill="#087966" font-size="15" font-weight="700">pass</text>
+<text x="944" y="771" text-anchor="end" fill="#143d37" font-size="15" font-weight="400">2.228</text>
+<text x="956" y="771" text-anchor="start" fill="#087966" font-size="15" font-weight="700">pass</text>
+<text x="32" y="821" text-anchor="start" fill="#143d37" font-size="16" font-weight="400">modular-update</text>
+<path d="M388.95 808 L390.59 822" stroke="#8ba89f" stroke-width="2"/>
+<circle cx="388.95" cy="808" r="6" fill="#087966"/>
+<rect x="384.59" y="816" width="12" height="12" rx="1" fill="#3556ad"/>
+<text x="774" y="821" text-anchor="end" fill="#143d37" font-size="15" font-weight="400">3.389</text>
+<text x="786" y="821" text-anchor="start" fill="#087966" font-size="15" font-weight="700">pass</text>
+<text x="944" y="821" text-anchor="end" fill="#143d37" font-size="15" font-weight="400">3.429</text>
+<text x="956" y="821" text-anchor="start" fill="#087966" font-size="15" font-weight="700">pass</text>
+<text x="32" y="871" text-anchor="start" fill="#143d37" font-size="16" font-weight="400">separated-ones</text>
+<path d="M393.05 858 L389.07 872" stroke="#8ba89f" stroke-width="2"/>
+<circle cx="393.05" cy="858" r="6" fill="#087966"/>
+<rect x="383.07" y="866" width="12" height="12" rx="1" fill="#3556ad"/>
+<text x="774" y="871" text-anchor="end" fill="#143d37" font-size="15" font-weight="400">3.489</text>
+<text x="786" y="871" text-anchor="start" fill="#087966" font-size="15" font-weight="700">pass</text>
+<text x="944" y="871" text-anchor="end" fill="#143d37" font-size="15" font-weight="400">3.392</text>
+<text x="956" y="871" text-anchor="start" fill="#087966" font-size="15" font-weight="700">pass</text>
+<text x="32" y="921" text-anchor="start" fill="#143d37" font-size="16" font-weight="400">sales-ties</text>
+<path d="M393.5 908 L417.24 922" stroke="#8ba89f" stroke-width="2"/>
+<circle cx="393.5" cy="908" r="6" fill="#087966"/>
+<rect x="411.24" y="916" width="12" height="12" rx="1" fill="#3556ad"/>
+<text x="774" y="921" text-anchor="end" fill="#143d37" font-size="15" font-weight="400">3.500</text>
+<text x="786" y="921" text-anchor="start" fill="#087966" font-size="15" font-weight="700">pass</text>
+<text x="944" y="921" text-anchor="end" fill="#143d37" font-size="15" font-weight="400">4.079</text>
+<text x="956" y="921" text-anchor="start" fill="#087966" font-size="15" font-weight="700">pass</text>
+<text x="32" y="971" text-anchor="start" fill="#143d37" font-size="16" font-weight="400">tank-shift</text>
+<path d="M519.37 958 L388.5 972" stroke="#8ba89f" stroke-width="2"/>
+<circle cx="519.37" cy="958" r="6" fill="#087966"/>
+<rect x="382.5" y="966" width="12" height="12" rx="1" fill="#3556ad"/>
+<text x="774" y="971" text-anchor="end" fill="#143d37" font-size="15" font-weight="400">6.570</text>
+<text x="786" y="971" text-anchor="start" fill="#087966" font-size="15" font-weight="700">pass</text>
+<text x="944" y="971" text-anchor="end" fill="#143d37" font-size="15" font-weight="400">3.378</text>
+<text x="956" y="971" text-anchor="start" fill="#087966" font-size="15" font-weight="700">pass</text>
+<text x="32" y="1021" text-anchor="start" fill="#143d37" font-size="16" font-weight="400">circular-seats</text>
+<path d="M565.74 1008 L464.39 1022" stroke="#8ba89f" stroke-width="2"/>
+<circle cx="565.74" cy="1008" r="6" fill="#087966"/>
+<rect x="458.39" y="1016" width="12" height="12" rx="1" fill="#3556ad"/>
+<text x="774" y="1021" text-anchor="end" fill="#143d37" font-size="15" font-weight="400">7.701</text>
+<text x="786" y="1021" text-anchor="start" fill="#087966" font-size="15" font-weight="700">pass</text>
+<text x="944" y="1021" text-anchor="end" fill="#143d37" font-size="15" font-weight="400">5.229</text>
+<text x="956" y="1021" text-anchor="start" fill="#087966" font-size="15" font-weight="700">pass</text>
+<text x="32" y="1071" text-anchor="start" fill="#143d37" font-size="16" font-weight="400">rotate-slice</text>
+<path d="M444.3 1058 L467.26 1072" stroke="#8ba89f" stroke-width="2"/>
+<circle cx="444.3" cy="1058" r="6" fill="#087966"/>
+<rect x="461.26" y="1066" width="12" height="12" rx="1" fill="#3556ad"/>
+<text x="774" y="1071" text-anchor="end" fill="#143d37" font-size="15" font-weight="400">4.739</text>
+<text x="786" y="1071" text-anchor="start" fill="#087966" font-size="15" font-weight="700">pass</text>
+<text x="944" y="1071" text-anchor="end" fill="#143d37" font-size="15" font-weight="400">5.299</text>
+<text x="956" y="1071" text-anchor="start" fill="#087966" font-size="15" font-weight="700">pass</text>
+<text x="32" y="1121" text-anchor="start" fill="#143d37" font-size="16" font-weight="400">parcel-policy</text>
+<path d="M344.5 1108 L393.21 1122" stroke="#8ba89f" stroke-width="2"/>
+<circle cx="344.5" cy="1108" r="6" fill="#087966"/>
+<rect x="387.21" y="1116" width="12" height="12" rx="1" fill="#3556ad"/>
+<text x="774" y="1121" text-anchor="end" fill="#143d37" font-size="15" font-weight="400">2.305</text>
+<text x="786" y="1121" text-anchor="start" fill="#087966" font-size="15" font-weight="700">pass</text>
+<text x="944" y="1121" text-anchor="end" fill="#143d37" font-size="15" font-weight="400">3.493</text>
+<text x="956" y="1121" text-anchor="start" fill="#087966" font-size="15" font-weight="700">pass</text>
+<text x="32" y="1171" text-anchor="start" fill="#143d37" font-size="16" font-weight="400">open-days</text>
+<path d="M395.18 1158 L415.97 1172" stroke="#8ba89f" stroke-width="2"/>
+<circle cx="395.18" cy="1158" r="6" fill="#087966"/>
+<rect x="409.97" y="1166" width="12" height="12" rx="1" fill="#3556ad"/>
+<text x="774" y="1171" text-anchor="end" fill="#143d37" font-size="15" font-weight="400">3.541</text>
+<text x="786" y="1171" text-anchor="start" fill="#087966" font-size="15" font-weight="700">pass</text>
+<text x="944" y="1171" text-anchor="end" fill="#143d37" font-size="15" font-weight="400">4.048</text>
+<text x="956" y="1171" text-anchor="start" fill="#087966" font-size="15" font-weight="700">pass</text>
+<text x="32" y="1221" text-anchor="start" fill="#143d37" font-size="16" font-weight="400">directed-distance</text>
+<path d="M392.68 1208 L391.25 1222" stroke="#8ba89f" stroke-width="2"/>
+<circle cx="392.68" cy="1208" r="6" fill="#087966"/>
+<rect x="385.25" y="1216" width="12" height="12" rx="1" fill="#3556ad"/>
+<text x="774" y="1221" text-anchor="end" fill="#143d37" font-size="15" font-weight="400">3.480</text>
+<text x="786" y="1221" text-anchor="start" fill="#087966" font-size="15" font-weight="700">pass</text>
+<text x="944" y="1221" text-anchor="end" fill="#143d37" font-size="15" font-weight="400">3.445</text>
+<text x="956" y="1221" text-anchor="start" fill="#087966" font-size="15" font-weight="700">pass</text>
+<text x="32" y="1271" text-anchor="start" fill="#143d37" font-size="16" font-weight="400">blocked-point</text>
+<path d="M357.09 1258 L417.53 1272" stroke="#8ba89f" stroke-width="2"/>
+<circle cx="357.09" cy="1258" r="6" fill="#087966"/>
+<rect x="411.53" y="1266" width="12" height="12" rx="1" fill="#3556ad"/>
+<text x="774" y="1271" text-anchor="end" fill="#143d37" font-size="15" font-weight="400">2.612</text>
+<text x="786" y="1271" text-anchor="start" fill="#087966" font-size="15" font-weight="700">pass</text>
+<text x="944" y="1271" text-anchor="end" fill="#143d37" font-size="15" font-weight="400">4.086</text>
+<text x="956" y="1271" text-anchor="start" fill="#087966" font-size="15" font-weight="700">pass</text>
+<text x="32" y="1321" text-anchor="start" fill="#143d37" font-size="16" font-weight="400">window-start</text>
+<path d="M416.25 1308 L392.02 1322" stroke="#8ba89f" stroke-width="2"/>
+<circle cx="416.25" cy="1308" r="6" fill="#087966"/>
+<rect x="386.02" y="1316" width="12" height="12" rx="1" fill="#3556ad"/>
+<text x="774" y="1321" text-anchor="end" fill="#143d37" font-size="15" font-weight="400">4.055</text>
+<text x="786" y="1321" text-anchor="start" fill="#087966" font-size="15" font-weight="700">pass</text>
+<text x="944" y="1321" text-anchor="end" fill="#143d37" font-size="15" font-weight="400">3.464</text>
+<text x="956" y="1321" text-anchor="start" fill="#087966" font-size="15" font-weight="700">pass</text>
+<text x="32" y="1371" text-anchor="start" fill="#143d37" font-size="16" font-weight="400">tiered-charge</text>
+<path d="M365.33 1358 L387.47 1372" stroke="#8ba89f" stroke-width="2"/>
+<circle cx="365.33" cy="1358" r="6" fill="#087966"/>
+<rect x="381.47" y="1366" width="12" height="12" rx="1" fill="#3556ad"/>
+<text x="774" y="1371" text-anchor="end" fill="#143d37" font-size="15" font-weight="400">2.813</text>
+<text x="786" y="1371" text-anchor="start" fill="#087966" font-size="15" font-weight="700">pass</text>
+<text x="944" y="1371" text-anchor="end" fill="#143d37" font-size="15" font-weight="400">3.353</text>
+<text x="956" y="1371" text-anchor="start" fill="#087966" font-size="15" font-weight="700">pass</text>
+<text x="32" y="1421" text-anchor="start" fill="#143d37" font-size="16" font-weight="400">card-digits</text>
+<path d="M419.25 1408 L417.69 1422" stroke="#8ba89f" stroke-width="2"/>
+<circle cx="419.25" cy="1408" r="6" fill="#087966"/>
+<rect x="411.69" y="1416" width="12" height="12" rx="1" fill="#3556ad"/>
+<text x="774" y="1421" text-anchor="end" fill="#143d37" font-size="15" font-weight="400">4.128</text>
+<text x="786" y="1421" text-anchor="start" fill="#087966" font-size="15" font-weight="700">pass</text>
+<text x="944" y="1421" text-anchor="end" fill="#143d37" font-size="15" font-weight="400">4.090</text>
+<text x="956" y="1421" text-anchor="start" fill="#087966" font-size="15" font-weight="700">pass</text>
+<text x="32" y="1471" text-anchor="start" fill="#143d37" font-size="16" font-weight="400">run-encoding</text>
+<path d="M362.95 1458 L388.09 1472" stroke="#8ba89f" stroke-width="2"/>
+<circle cx="362.95" cy="1458" r="6" fill="#087966"/>
+<rect x="382.09" y="1466" width="12" height="12" rx="1" fill="#3556ad"/>
+<text x="774" y="1471" text-anchor="end" fill="#143d37" font-size="15" font-weight="400">2.755</text>
+<text x="786" y="1471" text-anchor="start" fill="#ab3b16" font-size="15" font-weight="700">fail</text>
+<text x="944" y="1471" text-anchor="end" fill="#143d37" font-size="15" font-weight="400">3.368</text>
+<text x="956" y="1471" text-anchor="start" fill="#087966" font-size="15" font-weight="700">pass</text>
+<text x="32" y="1525" text-anchor="start" fill="#143d37" font-size="16" font-weight="700">Median time</text>
+<text x="250" y="1525" text-anchor="start" fill="#47615b" font-size="15" font-weight="400">B reaches the time target at 70% of A or less.</text>
+<text x="712" y="1525" text-anchor="start" fill="#087966" font-size="16" font-weight="700">3.3890 s</text>
+<text x="882" y="1525" text-anchor="start" fill="#3556ad" font-size="16" font-weight="700">3.4930 s</text>
+<text x="32" y="1556" text-anchor="start" fill="#47615b" font-size="15" font-weight="400">Each line joins the two runs for one question. Grades use exact final answers.</text>
+</g>
+</svg>

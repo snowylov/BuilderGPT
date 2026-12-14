@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>ChatGPT response trial</title>
+<style>
+:root{--ink:#163c36;--green:#116555;--line:#cfdbd4;--muted:#52685f;--lime:#d9f59d}
+*{box-sizing:border-box}
+body{margin:0;background:#f6f5ef;color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{width:min(1100px,94%);margin:auto;padding:24px 0 60px}
+header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding-bottom:16px}
+.tag{font-size:.75rem;letter-spacing:.12em;font-weight:750;text-transform:uppercase}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(32px,4.5vw,50px);line-height:1.15;letter-spacing:-.045em;margin:24px 0 8px}
+h2{font-size:1.2rem;line-height:1.3}
+h3{font-size:1rem}
+p,footer,summary{color:var(--muted)}
+details{margin:16px 0 20px}summary{cursor:pointer;font-weight:650}
+li{margin:7px 0;max-width:84ch}
+section,aside,article{border:1px solid var(--line);border-radius:18px;background:white;padding:22px;min-width:0}
+.layout{display:grid;grid-template-columns:1.34fr 1fr;gap:16px;align-items:start}
+section{background:#133e36;color:white;border-color:#133e36}
+section p{color:#d4e7dd}
+progress{width:100%;height:8px;accent-color:var(--green);display:block;margin:10px 0 18px}
+button,select,input,textarea{font:inherit;background:white;border:1px solid #8da098;border-radius:9px;padding:10px 13px;color:var(--ink);min-width:0;max-width:100%}
+button,summary,select{cursor:pointer}
+button{font-weight:650}
+button:disabled{opacity:.48;cursor:default}
+button:hover:enabled{box-shadow:0 0 0 2px #89cba5}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #db8b37;outline-offset:2px}
+.primary{background:var(--green);color:white;border-color:var(--green)}
+#copy,.chip{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.chip{border-radius:20px;padding:5px 12px;font-weight:700;font-size:.875rem}
+textarea{width:100%;display:block;resize:vertical}
+#prompt{background:#204a42;color:white;border-color:#538379;min-height:222px;font:1rem/1.5 system-ui,sans-serif;margin:16px 0}
+#prompt:focus{border-color:var(--lime)}
+label{display:grid;gap:5px;font-size:.9rem;font-weight:600;min-width:0}
+input,select,textarea{font-weight:400;font-size:1rem}
+#clock{font-variant-numeric:tabular-nums;font-size:1.65rem;letter-spacing:-.04em}
+.inputs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+#answer{min-height:94px}
+#save,#download{width:100%;margin-top:14px}
+#feedback{font-size:.9rem;margin-top:12px}
+article{margin-top:16px}
+.scores{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.metric{padding:16px;border-radius:12px;background:#f1f5f1}
+.metric strong{display:block;font-size:1.4rem;letter-spacing:-.025em;line-height:1.35}
+small{font-size:.875rem}
+nav{margin-top:16px}
+footer{margin-top:14px;font-size:.875rem}
+[hidden]{display:none!important}
+@media(max-width:780px){.layout{grid-template-columns:1fr}section,aside,article{padding:16px}.metric{padding:12px}.scores{gap:8px}.metric strong{font-size:1.16rem}}
+@media(max-width:480px){.scores{grid-template-columns:1fr}header label{width:100%}#timer{flex-grow:1}}
+</style>
+</head>
+<body>
+<main>
+<header><span class="tag">● Offline benchmark</span>
+<label>Question set<select id="deck"><option value="pilot">Pilot</option><option value="tasks">Full trial</option></select></label></header>
+<h1>ChatGPT response trial</h1>
+<p>Does a short instruction cut response time and failures by 30%? Compare the same questions with and without it.</p>
+<details><summary>How to run a fair comparison</summary>
+<ol>
+<li>Use the same model, settings, device and network throughout. Start a fresh chat for every run, with memory and custom instructions off if possible.</li>
+<li>A uses a standard answer format. B adds a reminder to check constraints and give only the final line. The order alternates between questions.</li>
+<li>Copy the entire prompt. Start timing when you send it, then stop when the response finishes. You can also enter elapsed seconds from another timer. Keep the same time limit throughout.</li>
+<li>Paste the unedited response. The last line must match the expected answer including capitalization after <code>FINAL:</code>. Leading and trailing spaces are ignored. For a timeout or request error, record elapsed time and choose that outcome.</li>
+<li>Download your results after both runs on each question. Manual timing includes switching windows. Repeat on fresh tasks before drawing conclusions about other workflows.</li>
+</ol></details>
+<div class="row"><h2 id="task"></h2><span id="progress"></span></div>
+<progress id="bar" aria-label="Completed runs"></progress>
+<div class="layout" id="workspace">
+<section>
+<div class="row"><h2>1. Ask ChatGPT</h2><span id="arm" class="chip"></span></div>
+<textarea id="prompt" readonly aria-label="Prompt to copy" spellcheck="false"></textarea>
+<div class="row"><button id="copy">Copy prompt</button><small id="copied" role="status">Open a fresh chat for this run.</small></div>
+</section>
+<aside>
+<h2>2. Time the response</h2>
+<div class="row"><strong id="clock">0.00 s</strong><button id="timer">Start timer</button></div>
+<form id="record" autocomplete="off">
+<div class="inputs">
+<label>Seconds<input id="seconds" type="number" min="0.001" step="any" required placeholder="Or enter time"></label>
+<label>Outcome<select id="status"><option value="ok">Response</option><option value="timeout">Timeout</option><option value="error">Error</option></select></label>
+</div>
+<label id="response">3. Paste the response
+<textarea id="answer" required placeholder="Include the final line." spellcheck="false" autocomplete="off"></textarea></label>
+<button class="primary" id="save">Save run</button>
+</form>
+</aside>
+</div>
+<article>
+<div class="row"><h2>Preliminary results</h2><small id="pairs"></small></div>
+<div class="scores">
+<div class="metric"><h3>Median response time</h3><strong id="speed">—</strong><p id="times"></p></div>
+<div class="metric"><h3>Failed answers</h3><strong id="quality">—</strong><p id="failures"></p></div>
+</div>
+<p role="status" id="feedback"></p>
+<button class="primary" id="download">Download paired results (.json)</button>
+<details><summary>Resume from a paired JSON file</summary>
+<p>Select the matching question set first. Import is available only when the set is empty. Record any changes of session separately.</p>
+<label>Local export<input type="file" id="import" accept=".json,application/json"></label>
+<p role="status" id="notice"></p></details>
+<nav><button id="undo">Undo last run</button><button id="reset">Clear this set</button></nav>
+</article>
+<footer><span id="storage"></span> Only task IDs, run labels, elapsed times and scores are saved. Pasted responses are discarded on save. This page makes no network requests.</footer>
+</main>
+<script id="data" type="application/json">{{DECKS}}</script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const decks = JSON.parse($('data').textContent);
+const armAt = i => ['A', 'B', 'B', 'A'][i % 4];
+const taskAt = i => decks[$('deck').value][Math.floor(i / 2)];
+const keys = {}, saved = {};
+let start = null, ticker, rows;
+function valid(row, i) {
+  return row && Object.keys(row).sort().join(',') === 'arm,correct,repeat,seconds,status,task_id' &&
+    (row.status === 'ok' || !row.correct) && row.task_id === taskAt(i)?.id && row.arm === armAt(i) &&
+    row.repeat === 1 && Number.isFinite(row.seconds) && row.seconds > 0 &&
+    ['ok','timeout','error'].includes(row.status) && typeof row.correct === 'boolean';
+}
+for (const name of Object.keys(decks)) {
+  const digest = [...JSON.stringify(decks[name])].reduce((h,c) => Math.imul(h ^ c.charCodeAt(0),16777619), 2166136261);
+  keys[name] = 'response-trial-v1-' + name + '-' + digest;
+  document.querySelector('option[value="'+name+'"]').textContent += ' · ' + decks[name].length + ' questions';
+}
+function load() {
+  const name = $('deck').value;
+  if (!saved[name]) {
+    let old;
+    try { old = JSON.parse(localStorage.getItem(keys[name])); } catch {}
+    saved[name] = Array.isArray(old) && old.length <= 2*decks[name].length && old.every(valid) ? old : [];
+  }
+  rows = saved[name];
+  render();
+}
+function median(values) {
+  values.sort((a,b) => a-b);
+  const mid = values.length/2;
+  return (values[Math.floor(mid)] + values[Math.ceil(mid)-1])/2;
+}
+function compare(a,b) {
+  if (!a) return 'No baseline failures';
+  if (a === b) return 'No change';
+  return (Math.abs(a-b)*100/a).toFixed(1) + (a > b ? '% lower' : '% higher');
+}
+function render() {
+  const n = Math.floor(rows.length/2), total = decks[$('deck').value].length;
+  const t = taskAt(rows.length), arm = armAt(rows.length);
+  try {
+    localStorage.setItem(keys[$('deck').value],JSON.stringify(rows));
+    $('storage').textContent = 'Progress is saved in this browser.';
+  } catch {
+    $('storage').textContent = 'Storage is unavailable. Download before closing the page.';
+  }
+  $('task').textContent = t ? 'Question '+(n+1)+' of '+total : 'Set complete';
+  $('progress').textContent = rows.length+' / '+(total*2)+' runs';
+  $('bar').max = total*2;
+  $('bar').value = rows.length;
+  $('workspace').hidden = !t;
+  $('record').reset();
+  $('response').hidden = false;
+  $('answer').required = true;
+  $('answer').value = '';
+  $('clock').textContent = '0.00 s';
+  $('copied').textContent = 'Open a fresh chat for this run.';
+  $('arm').textContent = arm === 'A' ? 'A · Baseline' : 'B · Concise';
+  $('prompt').value = t ? t.prompt+'\n\n'+
+    (arm === 'B' ? 'Check the constraints before answering. Give only the final line.\n' : '')+
+    'End your response with a plain text line in the format FINAL: value. No Markdown on that line.' : '';
+  $('download').disabled = !n;
+  $('import').disabled = !!rows.length;
+  $('notice').textContent = '';
+  $('undo').disabled = $('reset').disabled = !rows.length;
+  $('pairs').textContent = n+' complete '+(n===1 ? 'pair' : 'pairs');
+  const paired = rows.slice(0,2*n);
+  const [a,b] = ['A','B'].map(side => paired.filter(row => row.arm === side));
+  const [ma,mb] = [a,b].map(group => median(group.map(row => row.seconds)));
+  const [fa,fb] = [a,b].map(group => group.filter(row => !row.correct).length);
+  $('speed').textContent = n ? compare(ma,mb) : '—';
+  $('times').textContent = n ? 'A '+ma.toFixed(2)+' s → B '+mb.toFixed(2)+' s' : 'Waiting for a pair';
+  $('quality').textContent = n ? compare(fa,fb) : '—';
+  $('failures').textContent = n ? 'A '+fa+' of '+n+' → B '+fb+' of '+n : 'Waiting for a pair';
+  const errors = paired.filter(r=>r.status !== 'ok').length;
+  $('feedback').textContent = (rows.length%2 ? 'One unpaired run is excluded from results and downloads. ' :
+    'Only complete pairs count. ') + (errors ? errors+' timeout or error runs are included as failures. Interpret timings with caution.' : '');
+}
+$('deck').onchange = () => { $('notice').textContent = ''; load(); };
+$('import').onchange = async event => {
+  const file = event.target.files[0], deck = $('deck').value;
+  event.target.value = '';
+  if (!file || rows.length || start !== null) return;
+  try {
+    if (file.size > 100000) throw Error();
+    const data = JSON.parse(await file.text());
+    if (deck !== $('deck').value || rows.length || start !== null ||
+        !Array.isArray(data) || !data.length || data.length%2 ||
+        data.length > decks[deck].length*2 || !data.every(valid)) throw Error();
+    rows.push(...data);
+    render();
+    $('notice').textContent = 'Imported '+data.length/2+' pairs.';
+  } catch {
+    $('notice').textContent = 'Import failed. Use an unmodified paired export for this set.';
+  }
+};
+$('copy').onclick = async () => {
+  const field = $('prompt');
+  let copied = false;
+  try { await navigator.clipboard.writeText(field.value); copied = true; }
+  catch {
+    field.focus(); field.select();
+    try { copied = document.execCommand('copy'); } catch {}
+  }
+  $('copied').textContent = copied ? 'Copied. Paste into a fresh chat.' : 'Copy the selected text manually.';
+};
+$('timer').onclick = () => {
+  const running = start === null;
+  if (running) {
+    start = performance.now();
+    $('seconds').value = '';
+    ticker = setInterval(() => $('clock').textContent = ((performance.now()-start)/1000).toFixed(2)+' s',80);
+  } else {
+    clearInterval(ticker);
+    $('seconds').value = Math.max(0.001,(performance.now()-start)/1000).toFixed(3);
+    $('clock').textContent = Number($('seconds').value).toFixed(2)+' s';
+    start = null;
+  }
+  $('import').disabled = running || !!rows.length;
+  $('timer').textContent = running ? 'Stop timer' : 'Start timer';
+  $('deck').disabled = $('seconds').disabled = $('save').disabled = running;
+  $('undo').disabled = $('reset').disabled = running || !rows.length;
+};
+$('seconds').oninput = () => $('clock').textContent = Number($('seconds').value).toFixed(2)+' s';
+$('status').onchange = () => {
+  $('response').hidden = $('status').value !== 'ok';
+  $('answer').required = !$('response').hidden;
+  if ($('response').hidden) $('answer').value = '';
+};
+$('record').onsubmit = event => {
+  event.preventDefault();
+  const task = taskAt(rows.length);
+  if (!task || start !== null) return;
+  const status = $('status').value;
+  const line = $('answer').value.trim().split('\n').pop().trim();
+  const correct = status === 'ok' && line.startsWith('FINAL:') && line.slice(6).trim() === task.answer.trim();
+  rows.push({task_id:task.id,arm:armAt(rows.length),repeat:1,seconds:Number($('seconds').value),correct,status});
+  render();
+};
+$('undo').onclick = () => { rows.pop(); render(); };
+$('reset').onclick = () => {
+  if (confirm('Delete all runs for the selected question set?')) { rows.length = 0; render(); }
+};
+$('download').onclick = () => {
+  const paired = rows.slice(0,2*Math.floor(rows.length/2));
+  const file = new Blob([JSON.stringify(paired,null,2)+'\n'],{type:'application/json'});
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(file);
+  link.download = 'chatgpt-'+$('deck').value+'.json';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href),1000);
+};
+window.addEventListener('pagehide', () => { $('answer').value = ''; });
+load();
+</script>
+</body>
+</html>

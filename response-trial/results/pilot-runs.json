@@ -1,0 +1,162 @@
+[
+  {
+    "task_id": "pilot-seating",
+    "arm": "A",
+    "repeat": 1,
+    "seconds": 4.44,
+    "correct": true,
+    "status": "ok"
+  },
+  {
+    "task_id": "pilot-seating",
+    "arm": "B",
+    "repeat": 1,
+    "seconds": 5.288,
+    "correct": true,
+    "status": "ok"
+  },
+  {
+    "task_id": "pilot-discount",
+    "arm": "B",
+    "repeat": 1,
+    "seconds": 2.241,
+    "correct": false,
+    "status": "ok"
+  },
+  {
+    "task_id": "pilot-discount",
+    "arm": "A",
+    "repeat": 1,
+    "seconds": 2.648,
+    "correct": true,
+    "status": "ok"
+  },
+  {
+    "task_id": "pilot-filter",
+    "arm": "A",
+    "repeat": 1,
+    "seconds": 7.514,
+    "correct": true,
+    "status": "ok"
+  },
+  {
+    "task_id": "pilot-filter",
+    "arm": "B",
+    "repeat": 1,
+    "seconds": 8.072,
+    "correct": true,
+    "status": "ok"
+  },
+  {
+    "task_id": "pilot-release",
+    "arm": "B",
+    "repeat": 1,
+    "seconds": 2.882,
+    "correct": true,
+    "status": "ok"
+  },
+  {
+    "task_id": "pilot-release",
+    "arm": "A",
+    "repeat": 1,
+    "seconds": 1.663,
+    "correct": true,
+    "status": "ok"
+  },
+  {
+    "task_id": "pilot-rotate",
+    "arm": "A",
+    "repeat": 1,
+    "seconds": 4.639,
+    "correct": true,
+    "status": "ok"
+  },
+  {
+    "task_id": "pilot-rotate",
+    "arm": "B",
+    "repeat": 1,
+    "seconds": 7.078,
+    "correct": true,
+    "status": "ok"
+  },
+  {
+    "task_id": "pilot-packs",
+    "arm": "B",
+    "repeat": 1,
+    "seconds": 6.52,
+    "correct": true,
+    "status": "ok"
+  },
+  {
+    "task_id": "pilot-packs",
+    "arm": "A",
+    "repeat": 1,
+    "seconds": 9.983,
+    "correct": false,
+    "status": "ok"
+  },
+  {
+    "task_id": "pilot-remainder",
+    "arm": "A",
+    "repeat": 1,
+    "seconds": 4.65,
+    "correct": true,
+    "status": "ok"
+  },
+  {
+    "task_id": "pilot-remainder",
+    "arm": "B",
+    "repeat": 1,
+    "seconds": 4.903,
+    "correct": true,
+    "status": "ok"
+  },
+  {
+    "task_id": "pilot-ledger",
+    "arm": "B",
+    "repeat": 1,
+    "seconds": 2.806,
+    "correct": true,
+    "status": "ok"
+  },
+  {
+    "task_id": "pilot-ledger",
+    "arm": "A",
+    "repeat": 1,
+    "seconds": 2.9,
+    "correct": true,
+    "status": "ok"
+  },
+  {
+    "task_id": "pilot-bits",
+    "arm": "A",
+    "repeat": 1,
+    "seconds": 12.259,
+    "correct": false,
+    "status": "ok"
+  },
+  {
+    "task_id": "pilot-bits",
+    "arm": "B",
+    "repeat": 1,
+    "seconds": 8.106,
+    "correct": false,
+    "status": "ok"
+  },
+  {
+    "task_id": "pilot-logic",
+    "arm": "B",
+    "repeat": 1,
+    "seconds": 3.562,
+    "correct": true,
+    "status": "ok"
+  },
+  {
+    "task_id": "pilot-logic",
+    "arm": "A",
+    "repeat": 1,
+    "seconds": 4.064,
+    "correct": true,
+    "status": "ok"
+  }
+]
