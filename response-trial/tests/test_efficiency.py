@@ -33,20 +33,29 @@ class EfficiencyTests(unittest.TestCase):
             for j,item in enumerate(csv.DictReader(f)):
                 if item['task_id']=='TOTAL':
                     continue
-                for arm,total,seconds in [('baseline',200,6),('compact',160,2)]:
+                for arm,total,seconds in [('baseline',200,6),('compact',140,3)]:
                     n=int(item[arm+'_input'])
                     rows.append(dict(task_id=item['task_id'],variant=arm,input=n,output=total-n,
                                      seconds=seconds,correct=arm=='compact' or j>=6))
         result=summarize(rows)
         self.assertTrue(result['all_sample_goals_met'])
         self.assertFalse(result['reliability_verified'])
-        for key,value in [('seconds',2.1),('correct',False),('output',rows[-1]['output']+1)]:
+        for key,value in [('seconds',3.1),('correct',False),('output',rows[-1]['output']+1)]:
             changed=rows[:-1]+[{**rows[-1],key:value}]
             if key=='seconds':
                 changed=[dict(r,seconds=value) if r['variant']=='compact' else r for r in rows]
             self.assertFalse(summarize(changed)['all_sample_goals_met'])
-        self.assertIsNone(summarize([dict(r,correct=True) for r in rows])['sample_goals']['third_as_many_errors'])
+        self.assertIsNone(summarize([dict(r,correct=True) for r in rows])['sample_goals']['half_as_many_errors'])
 
     def test_mixed_versions_rejected(self):
         with self.assertRaises(ValueError):
             summarize([dict(sample()[0],version='old'),sample()[1]])
+
+    def test_error_targets_and_history(self):
+        data=sample()+[dict(task_id='pilot-discount',variant=v,input=i,output=10,correct=False)
+                       for v,i in [('baseline',64),('compact',35)]]
+        report=summarize(data)
+        self.assertTrue(report['sample_goals']['half_as_many_errors'])
+        self.assertFalse(report['historical_sample_checks']['third_as_many_errors'])
+        self.assertFalse(report['all_sample_goals_met'])
+        self.assertIsNone(report['sample_goals']['speed_target'])

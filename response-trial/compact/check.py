@@ -9,7 +9,7 @@ from playwright.sync_api import sync_playwright
 home = Path(__file__).resolve().parent
 enc = tiktoken.get_encoding('o200k_base')
 rows = list(csv.reader((home/'audit.csv').read_text().splitlines()))[1:-1]
-assert len(rows)==50 and 5*sum(int(r[2]) for r in rows)<=4*sum(int(r[1]) for r in rows)
+assert len(rows)==50 and 10*sum(int(r[2]) for r in rows)<=7*sum(int(r[1]) for r in rows)
 errors=[]
 url='https://test.example/'
 with sync_playwright() as driver:

@@ -53,13 +53,22 @@ def summarize(rows):
     valid = report['complete'] and not report['request_failures']
     goals = {
         'accuracy_sample_only': b['accuracy'] >= .9999,
+        'half_as_many_errors': 2*b['errors'] <= a['errors'] if a['errors'] else None,
+        'visible_token_target': 10*b['visible'] <= 7*a['visible'],
+        'speed_target': report['speed_ratio'] >= 2 if report['speed_ratio'] else None,
+    }
+    report['historical_sample_checks'] = {
+        'time_reduction_30pct': (10*b['median_seconds'] <= 7*a['median_seconds']
+                                 if report['speed_ratio'] else None),
+        'errors_reduction_30pct': 10*b['errors'] <= 7*a['errors'] if a['errors'] else None,
+        'speed_3x': report['speed_ratio'] >= 3 if report['speed_ratio'] else None,
         'third_as_many_errors': 3*b['errors'] <= a['errors'] if a['errors'] else None,
-        'visible_token_target': 5*b['visible'] <= 4*a['visible'],
-        'speed_target': report['speed_ratio'] >= 3 if report['speed_ratio'] else None,
+        'visible_tokens_20pct': 5*b['visible'] <= 4*a['visible'],
+        'visible_tokens_50pct': 2*b['visible'] <= a['visible'],
     }
     report['sample_goals'] = goals
     report['both_priorities_met_in_sample'] = bool(valid and goals['accuracy_sample_only']
-        and goals['third_as_many_errors'] and goals['visible_token_target'])
+        and goals['half_as_many_errors'] and goals['visible_token_target'])
     report['all_sample_goals_met'] = valid and all(goals.values())
     report['reliability_verified'] = False  # Development examples cannot verify general accuracy.
     return report

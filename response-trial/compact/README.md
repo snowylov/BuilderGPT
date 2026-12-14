@@ -16,11 +16,11 @@ Counts use tiktoken 0.14.0 with the public o200k_base vocabulary. They exclude r
 
 ## Targets still requiring evidence
 
-The new prompts have no live model results. The numbers in the parent results directory are for an earlier comparison with different prompts. No specific model version was available in that signed-out trial. The earlier median of 3.489 seconds gives an illustrative 3× speed threshold of 1.163 seconds. Test against a contemporaneous baseline instead of relying on this older time.
+The new prompts have no live model results. The numbers in the parent results directory are for an earlier comparison with different prompts. No specific model version was available in that signed-out trial. The earlier median of 3.489 seconds gives an illustrative 2× speed threshold of 1.7445 seconds. Test against a contemporaneous baseline instead of relying on this older time.
 
 1. Use fresh chats with the same model and settings. Time from sending to the finished reply. Use the indicated alternating order and paste full replies. Export before closing or refreshing. The tool only exports pairs with both times and replies. Record any timeout separately and flag a missing pair. Do not claim a speedup from incomplete measurements.
 2. For an equal set of tasks divide the baseline median by the compact median. Compare the total visible input plus visible output tokens separately. Hidden tokens are unavailable.
-3. Compare correct counts and list introduced errors. A possible proxy for “3× smarter” is at most a third as many failures on matched tasks. This proxy does not measure general intelligence. It needs a nonzero baseline error count.
+3. Compare correct counts and list introduced errors. A possible proxy for “2× smarter” is at most half as many failures on matched tasks. This proxy does not measure general intelligence. It needs a nonzero baseline error count.
 4. Even 50 perfect answers cannot establish 99.99% reliability. With zero failures, the exact one-sided 95% lower bound is 0.05 raised to the power 1/n. Reaching 0.9999 requires 29,956 independent, representative successes with a fixed test size. Repeating these questions is insufficient.
 
 ## Rebuild and verify
@@ -38,7 +38,7 @@ The generated HTML embeds the o200k_base vocabulary and a browser-adapted tokeni
 
 ## Token efficiency and errors
 
-Run `python compact/efficiency.py compact-scores.json` from the project root on a downloaded comparison. It checks input counts against the matching audit, lists mistakes fixed and introduced, and divides all visible tokens spent by the number of correct replies. If no answers were correct that ratio is undefined. Missing or timed-out attempts need a separate record and prevent a full comparison. The sample requires 50/50 correct, at most one-third as many errors with a nonzero baseline, at least 20% fewer visible tokens (50% stretch goal) and a median time ratio of at least 3. See [independent validation](VALIDATION.md) for the 99.99% target. These descriptive results do not verify reliability or hidden usage.
+Run `python compact/efficiency.py compact-scores.json` from the project root on a downloaded comparison. It checks input counts against the matching audit, lists mistakes fixed and introduced, and divides all visible tokens spent by the number of correct replies. If no answers were correct that ratio is undefined. Missing or timed-out attempts need a separate record and prevent a full comparison. The sample requires 50/50 correct, at most half as many errors with a nonzero baseline, at least 30% fewer visible tokens and a median time ratio of at least 2. See [independent validation](VALIDATION.md) for the 99.99% target. These descriptive results do not verify reliability or hidden usage.
 
 ## Manual recording with resume
 

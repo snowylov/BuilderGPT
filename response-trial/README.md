@@ -4,7 +4,9 @@
 
 [Download the offline comparison](compact/compare.html) using **Download raw file**. Version 2 asks ChatGPT to verify constraints before returning just the answer. Across 50 questions the input count fell from 3,756 to 1,915 tokens (49.0%). Live accuracy, speed and total token savings are unverified.
 
-We prioritize 99.99% accuracy and at most one-third as many errors. Other goals are 3× speed and 20–50% fewer tokens. The tool measures visible text only. [Run and score a comparison](compact/README.md) · [Reliability protocol](compact/VALIDATION.md) · [Token audit](compact/audit.csv)
+We prioritize 99.99% accuracy and at most half as many errors. Other goals are 2× speed and 30% fewer tokens. The tool measures visible text only. [Run and score a comparison](compact/README.md) · [Reliability protocol](compact/VALIDATION.md) · [Token audit](compact/audit.csv)
+
+[Verification of current and previous goals](VERIFICATION.md)
 
 ## Earlier experiment · Different prompts and goals
 
