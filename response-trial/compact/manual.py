@@ -1,17 +1,16 @@
 """Record manually submitted synthetic trials. Never connects to a chat service."""
 from datetime import datetime, timezone
-from hashlib import sha256
 import json
-from pathlib import Path
 from time import monotonic
 from statistics import median
 import tiktoken
-from efficiency import summarize
+if __package__:
+    from .deck import ROOT, TASKS, VERSION
+    from .efficiency import summarize
+else:
+    from deck import ROOT, TASKS, VERSION
+    from efficiency import summarize
 
-ROOT = Path(__file__).resolve().parent
-DECK = (ROOT/'compare.html').read_text().split('id="data" type="application/json">')[1].split('</script>')[0]
-TASKS = json.loads(DECK)['tasks']
-VERSION = sha256(DECK.encode()).hexdigest()[:16]
 OUT = ROOT.parents[1]/'trial-checkpoints'/VERSION
 
 def grade(text, key, arm):
@@ -37,6 +36,12 @@ def main():
     path = OUT/'first-attempts.jsonl'
     rows = [json.loads(line) for line in path.read_text().splitlines()] if path.exists() else []
     sequence = [(t,k) for j,t in enumerate(TASKS) for k in ('ba' if j%2 else 'ab')]
+    if len(rows) > len(sequence):
+        raise ValueError('Extra observations in checkpoint')
+    for row, (task, key) in zip(rows, sequence):
+        expected = 'baseline' if key == 'a' else 'compact'
+        if (row['version'],row['task_id'],row['variant']) != (VERSION,task['id'],expected):
+            raise ValueError('Checkpoint version or order changed')
     print('Checkpoint:',path)
     if len(rows)%2==0 and rows:
         print(json.dumps(summarize(rows),indent=2))

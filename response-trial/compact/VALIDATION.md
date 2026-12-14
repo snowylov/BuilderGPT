@@ -22,3 +22,36 @@ Average the five ratios, taking 0^0 as 1. Compare the log of the average to log(
 With k=1 the first possible crossing is 49,548 trials with no mistakes, or 85,735 trials with one mistake if no prior crossing occurred. Tests of different candidates cannot be pooled. Repeated question templates, model drift, unrepresentative samples and selective reporting can invalidate the interpretation.
 
 The accuracy check does not test other targets. Separately compare paired median time, failure counts and visible input plus response tokens for the same version. Report the speed and token ratios as observations with uncertainty, not as statistically verified by this test. The ChatGPT interface cannot establish hidden token usage. Fewer failures on a defined workload do not establish greater general intelligence.
+
+## Check all four goals together
+
+Run from the project root with Python 3.10 or later. Keep evidence in a private directory outside the public project. These commands read local files only. They do not call ChatGPT. Use only permitted manual collection and stop at service limits. Never use an answer key in a prompt.
+
+```sh
+python compact/verify.py
+python compact/verify.py --development ../trial-checkpoints/compact-scores.json
+python compact/verify.py --development ../trial-checkpoints/compact-scores.json \
+  --protocol ../trial-checkpoints/protocol.json \
+  --holdout ../trial-checkpoints/holdout.jsonl \
+  --review ../trial-checkpoints/review.json
+```
+
+Exit 1 means the joint claim is blocked. Exit 2 means invalid evidence or a read error. Exit 0 requires a complete development screen, independent review and all four observed and statistical checks on the same held-out sample. A bare command reports missing evidence and the current deck fingerprint. No explicit file means no evidence for that step. Check the files against the private trial log before sharing aggregate results. Never publish a raw report containing question identifiers.
+
+### Private file formats
+
+- **Development** accepts the browser's JSON export or the manual recorder's `first-attempts.jsonl`. Use the current deck only. Its fingerprint covers questions, answers, token counts and tokenizer data. Both arms of all 50 tasks must be present, with 50 correct compact answers, a positive baseline error count, at least 2× median speed and at least 30% fewer visible tokens. An incomplete pair is invalid. Request failures prevent a joint pass.
+- **Protocol** is a JSON object frozen and time-stamped before any validation draw. Record `candidate` as the permanent positive integer k and `version` as the deck fingerprint. Provide nonempty strings for `population`, `sampling`, `procedure`, `conditions` and `scoring` detailing the plan above. Document the actual total-token measurement method in `total_token_source` and a known hard upper bound per request in `token_upper_bound` as a positive integer. The bound must apply to both arms of every possible draw. Never infer it from the observed maximum. Omit these fields when unavailable. The combined decision will remain blocked.
+- **Holdout** is an append-only JSON Lines file of completed pairs in original order. Bind each pair to the frozen file with `protocol_sha256` (lowercase SHA-256 of its exact bytes). Record `index` starting at 1 with no gaps, unique nonpublic `task_id`, `order` (`AB` at odd indices and `BA` at even ones), and `prompt_sha256` (SHA-256 of the full baseline prompt stripped at both ends and encoded in UTF-8). A means baseline. Include `baseline` and `compact` objects on each line.
+- **Both arms** require positive numeric `seconds`, boolean `correct` and `format_mismatch`, `status` of `ok`, `timeout` or `error`, and integer `input` and `output` counts for visible text. Zero output is allowed on a failed request. Mark every format mismatch and request failure wrong. Include positive integer `total_tokens` per arm only if independently measured, including nonvisible usage. Never substitute visible estimates. Keep the original attempt log, timestamps, order, any shown model and incomplete pairs separately. Any pending or skipped attempts preclude sign-off.
+- **Review** is a separate JSON object completed after independent review of the original records. Include the lowercase SHA-256 hashes of the three exact files as `development_sha256`, `protocol_sha256` and `holdout_sha256`. Record true or false for `frozen_before_sampling`, `independent_representative`, `complete_first_attempts`, `matched_conditions` and `actual_totals_verified`. Every item must be true. An appended observation needs a new review. File hashes bind a review to specific bytes. They cannot prove provenance, identify semantic duplicates, detect all omissions, authenticate a reviewer or turn fixtures into live results.
+
+### Joint statistical decision
+
+Let A be baseline and B compact. Each arm summary lists A first. Use independent representative pairs with stable marginal distributions and no order or carryover effects. Alternation alone cannot remove drift. A violation invalidates the review. The following checks supplement the accuracy test above.
+
+1. **Errors.** For each pair compute d = (A wrong − 2 × B wrong) / 2, with wrong equal to 0 or 1. Require positive baseline errors. This tests the ratio of population error rates.
+2. **Total usage.** Set d = (0.7 × A total − B total) / U for the prespecified token bound U. This tests a reduction in mean total usage. Missing counts or an unavailable bound prevent verification. Exceeding U invalidates the test. Keep the observation and never clip it.
+3. **Evidence for each of these differences.** For each fixed λ in 0.01, 0.05, 0.1, 0.25, 0.5, 0.75 and 0.9, multiply (1 + λd) across pairs. Average the seven products. Under the corresponding null of nonpositive mean difference, d ≥ −1 and the average is a nonnegative supermartingale starting at 1. Require the average to reach 1/α where α = 0.05 / (k(k+1)).
+4. **Speed.** Compare marginal medians. At n pairs use rank j = floor(n × (0.5 − sqrt(log(2n(n+1)/α)/(2n)))). Require j ≥ 1 and the j-th smallest A time to exceed twice the j-th largest B time. One-sided Hoeffding bounds spend α/(2n(n+1)) per tail per look. Summing over both tails and all n gives at most α.
+5. **Decision.** Check all four targets together at the current cumulative look. Under a false joint claim, at least one component null is true. Passing every check requires crossing that true null's boundary. The chance of ever doing so is at most α for this candidate and at most 5% summed over all candidates under the stated conditions. This intersection–union argument supports only the joint claim. Individual numbers are descriptive diagnostics. Report the sample size, procedure, limits, failures and uncertainty. Do not infer improvement across other populations or changes to the hosted model.

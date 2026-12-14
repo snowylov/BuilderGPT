@@ -2,3 +2,8 @@ __pycache__/
 *.pyc
 .env*
 private/
+compact-scores*.json
+first-attempts*.jsonl
+holdout*.jsonl
+protocol.json
+review.json

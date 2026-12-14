@@ -1,4 +1,5 @@
 """Local browser tests only. No model inference or user chats."""
+from deck import VERSION
 import csv
 import json
 from pathlib import Path
@@ -48,6 +49,7 @@ with sync_playwright() as driver:
     data=event.value.path().read_text()
     assert 'private' not in data and 'mistake' not in data
     assert len(json.loads(data))==2
+    assert all(row["version"] == VERSION for row in json.loads(data))
     assert not errors,errors
     browser.close()
 print('50 paired inputs passed. Browser tokenizer, UI, grading and private export checks passed.')

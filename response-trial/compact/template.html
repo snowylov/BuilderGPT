@@ -40,7 +40,7 @@ footer{font-size:14px;color:#536178}#message{min-height:24px;font-weight:600}#qu
 <details><summary>Method and limitations</summary>
 <p>Use the same model and settings. Alternate the order shown. Record seconds from sending to completion and paste the complete visible response for each run. Baseline grading checks the last FINAL: line. Compact grading requires just the answer. Both are case-sensitive and ignore surrounding whitespace.</p>
 <p>Counts use o200k_base for visible text. The actual model tokenizer, message overhead, hidden reasoning and system instructions are unknown. No model is run or modified here. A short input cannot guarantee a quick or accurate reply.</p>
-<p>The 50 examples are hand-edited. The headline includes shorter formatting instructions. The text-only calculation excludes both suffixes. Results entered here last only until you close or refresh this page. The export contains scores, elapsed time and token counts, never chat text.</p>
+<p>The 50 examples are hand-edited. This development screen cannot certify performance. The headline includes shorter formatting instructions. The text-only calculation excludes both suffixes. Results entered here last only until you close or refresh this page. The export contains scores, elapsed time and token counts, never chat text.</p>
 </details>
 <details><summary>Tokenizer license</summary><pre>{{LICENSE}}</pre></details>
 <footer>Accuracy on a small exercise does not establish 99.99% reliability. Check important answers independently.</footer>
@@ -138,7 +138,7 @@ $('export').onclick=()=>{
    if(!(s.a.seconds&&s.b.seconds&&s.a.output&&s.b.output))return;
    for(const [idx,k] of ['a','b'].entries()){
      const {seconds,output,correct}=s[k];
-     rows.push({task_id:tasks[j].id,variant:k==='a'?'baseline':'compact',seconds,correct,input:tasks[j].counts[idx],output,version:'verify-v2',format_mismatch:k==='a'?!s[k].text.trim().split('\n').pop().trim().startsWith('FINAL:'):/^FINAL:|\n/.test(s[k].text.trim())});
+     rows.push({task_id:tasks[j].id,variant:k==='a'?'baseline':'compact',seconds,correct,input:tasks[j].counts[idx],output,version:'{{VERSION}}',format_mismatch:k==='a'?!s[k].text.trim().split('\n').pop().trim().startsWith('FINAL:'):/^FINAL:|\n/.test(s[k].text.trim())});
    }
  });
  if(!rows.length){$('message').textContent='Enter both times and both replies first.';return}

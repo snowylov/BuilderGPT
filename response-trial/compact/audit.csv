@@ -12,7 +12,7 @@ pilot-logic,83,41,62,34
 poster-packs,71,38,50,31
 gallery-line,79,36,58,29
 odd-reverse,68,31,47,24
-desk-transfer,83,37,62,30
+desk-transfer,83,43,62,36
 leap-crossing,66,34,45,27
 queue-rotations,81,42,60,35
 team-pairs,56,25,35,18
@@ -24,7 +24,7 @@ signed-version,91,48,70,41
 offset-date,73,39,52,32
 modular-update,67,34,46,27
 separated-ones,48,24,27,17
-sales-ties,97,51,76,44
+sales-ties,97,54,76,47
 tank-shift,86,47,65,40
 circular-seats,84,45,63,38
 rotate-slice,72,40,51,33
@@ -49,4 +49,4 @@ shift-breaks,84,45,63,38
 postfix-stack,62,34,41,27
 vowel-spacing,52,18,31,11
 distinct-gap,89,39,68,32
-TOTAL,3756,1915,2706,1565
+TOTAL,3756,1924,2706,1574

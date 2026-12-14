@@ -1,4 +1,5 @@
 """Rebuild the standalone comparison and its input-only token audit."""
+from hashlib import sha256
 import csv
 import json
 from base64 import b64encode
@@ -48,7 +49,9 @@ def build():
                 ranks=" ".join(b64encode(x).decode() for x in ranks))
     page = (HERE / "template.html").read_text(encoding="utf-8")
     page = page.replace("{{LICENSE}}", html.escape((HERE / "LICENSE-tiktoken.txt").read_text()))
-    page = page.replace("{{DATA}}", json.dumps(data, ensure_ascii=True).replace("<", r"\u003c"))
+    payload = json.dumps(data, ensure_ascii=True).replace("<", r"\u003c")
+    page = page.replace("{{VERSION}}", sha256(payload.encode()).hexdigest()[:16])
+    page = page.replace("{{DATA}}", payload)
     (HERE / "compare.html").write_text(page, encoding="utf-8")
 
 
