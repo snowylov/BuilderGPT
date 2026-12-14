@@ -1,0 +1,150 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>Prompt comparison · Response Trial</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f4f7;color:#192339;font:16px/1.5 system-ui,sans-serif}
+main{width:min(1050px,94%);margin:30px auto}header,.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}header{font-size:13px;font-weight:bold;letter-spacing:1px}
+h1{font-size:clamp(28px,5vw,45px);line-height:1.08;letter-spacing:-.045em;margin:30px 0 10px}p{margin:6px 0 14px;color:#475369}
+article,section,details{padding:20px;border-radius:16px;background:white;border:1px solid #d9dfeb;min-width:0}
+article{background:#152641;color:white;margin:20px 0}article p{color:#dfe8fa;margin:0;font-size:15px}
+strong{font-size:26px;display:block;letter-spacing:-1px;color:#8ae3cb}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.scores{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+small{color:#536178}label{font-size:14px;font-weight:650;display:block;margin-top:12px}button,input,textarea,select{font:inherit;border:1px solid #bac5d6;background:white;color:inherit;border-radius:8px;padding:9px 12px;max-width:100%;min-width:0}
+button{background:#1e499a;color:white;font-weight:600;cursor:pointer;border:0}button:hover{background:#173674}button:focus-visible{outline:3px solid #dc9036}textarea{width:100%;resize:vertical;display:block;min-height:100px;font-size:16px}
+textarea[readonly]{background:#f6f8fc;min-height:195px}h2{font-size:20px;margin:0}
+.count{font-weight:700;color:#1e499a}.bar{height:7px;background:#e8edf6;margin:10px 0 16px;border-radius:5px}
+.bar div{border-radius:5px;background:#4e79d3;height:100%}#barb{background:#13967b}
+input{width:115px}details{margin:16px 0}summary{cursor:pointer;font-weight:bold}pre{white-space:pre-wrap;font-size:12px}
+footer{font-size:14px;color:#536178}#message{min-height:24px;font-weight:600}#question{flex:1}
+@media(max-width:680px){.grid,.scores{grid-template-columns:1fr}article,section,details{padding:15px}#question{flex-basis:100%}main{margin-top:14px}}
+</style></head><body><main>
+<header><span>RESPONSE TRIAL / COMPACT</span><span>OFFLINE · NO API</span></header>
+<h1>Can shorter prompts keep answers accurate?</h1>
+<p>Compare 50 rewritten questions against the original benchmark. The token counts are local. To measure response time and correctness, run both prompts in fresh ChatGPT chats.</p>
+<article><div class="scores">
+<div>All 50 inputs<strong id="total"></strong><p id="inputs"></p></div>
+<div>Question text alone<strong id="bodySaving"></strong><p id="bodies"></p></div>
+<div>Model performance<strong style="color:white">Untested</strong><p>No published live scores for this version.</p></div>
+</div></article>
+<div class="row"><label for="question" style="margin:0">Question</label><select id="question"></select><button id="next">Next →</button></div>
+<p id="order"></p>
+<div class="grid" id="cards"></div>
+<article aria-live="polite"><div class="scores">
+<div>Input savings<strong id="saved"></strong><p>Prompt only</p></div>
+<div>Visible token savings<strong id="visible">—</strong><p>Goal 20–50% fewer, including replies</p></div>
+<div>Speed ratio<strong id="time">—</strong><p>Goal ≥ 3× as fast</p></div>
+</div></article>
+<div class="row"><button id="export">Download scores</button><span id="graded"></span></div>
+<p id="accuracy"></p><p id="message" role="status"></p>
+<details><summary>Method and limitations</summary>
+<p>Use the same model and settings. Alternate the order shown. Record seconds from sending to completion and paste the complete visible response for each run. Baseline grading checks the last FINAL: line. Compact grading requires just the answer. Both are case-sensitive and ignore surrounding whitespace.</p>
+<p>Counts use o200k_base for visible text. The actual model tokenizer, message overhead, hidden reasoning and system instructions are unknown. No model is run or modified here. A short input cannot guarantee a quick or accurate reply.</p>
+<p>The 50 examples are hand-edited. The headline includes shorter formatting instructions. The text-only calculation excludes both suffixes. Results entered here last only until you close or refresh this page. The export contains scores, elapsed time and token counts, never chat text.</p>
+</details>
+<details><summary>Tokenizer license</summary><pre>{{LICENSE}}</pre></details>
+<footer>Accuracy on a small exercise does not establish 99.99% reliability. Check important answers independently.</footer>
+</main>
+<script id="data" type="application/json">{{DATA}}</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const {tasks,totals,pattern,ranks}=JSON.parse($('data').textContent);
+const vocab=new Map(ranks.split(' ').map((key,i)=>[atob(key),i]));
+const reg=new RegExp(pattern,'gu'), enc=new TextEncoder();
+function count(text){
+ let total=0;
+ for(const [piece] of text.matchAll(reg)){
+   const bytes=String.fromCharCode(...enc.encode(piece));
+   if(vocab.has(bytes)){total++;continue}
+   const tokens=bytes.split('');
+   while(tokens.length>1){
+     let best=Infinity,index=-1;
+     for(let i=0;i<tokens.length-1;i++){
+       const rank=vocab.get(tokens[i]+tokens[i+1]);
+       if(rank<best){best=rank;index=i}
+     }
+     if(index<0)break;
+     tokens.splice(index,2,tokens[index]+tokens[index+1]);
+   }
+   total+=tokens.length;
+ }
+ return total;
+}
+const saving=(a,b)=>((1-b/a)*100).toFixed(1)+'%';
+$('total').textContent=saving(totals[0],totals[1])+' fewer';
+$('bodySaving').textContent=saving(totals[2],totals[3])+' fewer';
+$('inputs').textContent=totals[0]+' → '+totals[1]+' tokens';
+$('bodies').textContent=totals[2]+' → '+totals[3]+' tokens';
+const state=tasks.map(()=>({a:{},b:{}}));
+let i=0;
+tasks.forEach((t,j)=>$('question').add(new Option((j+1)+' / '+t.id.replaceAll('-',' '),j)));
+for(const k of ['a','b']){
+ const panel=document.createElement('section');
+ panel.innerHTML=`<div class="row"><h2>${k==='a'?'A · Baseline':'B · Compact'}</h2><span class="count" id="count${k}"></span></div>
+ <div class="bar"><div id="bar${k}"></div></div>
+ <textarea readonly aria-label="Prompt ${k}" id="p${k}"></textarea>
+ <div class="row"><button id="copy${k}">Copy prompt</button><label>Seconds <input id="sec${k}" type="number" step="any" min="0.001" placeholder="0.00"></label></div>
+ <label>Visible reply<textarea maxlength="12000" placeholder="Paste the complete reply" id="out${k}"></textarea></label>
+ <small id="result${k}"></small>`;
+ $('cards').append(panel);
+ $('copy'+k).onclick=async()=>{
+    const el=$('p'+k);
+    try{await navigator.clipboard.writeText(el.value);$('message').textContent='Prompt copied.'}
+    catch{el.focus();el.select();$('message').textContent='Copy the selected text.'}
+ };
+ $('sec'+k).oninput=$('out'+k).oninput=refresh;
+}
+function refresh(){
+ const t=tasks[i], s=state[i];
+ for(const k of ['a','b']){
+    const r=s[k],text=$('out'+k).value;
+    r.text=text;
+    const sec=Number($('sec'+k).value);
+    r.seconds=Number.isFinite(sec)&&sec>0?sec:null;
+    r.output=text.trim()?count(text):null;
+    const last=text.trim().split('\n').pop().trim();
+    r.correct=r.output===null?null:k==='a'?last.startsWith('FINAL:')&&last.slice(6).trim()===t.key:text.trim()===t.key;
+    $('result'+k).textContent=r.correct===null?'Awaiting reply':(r.correct?'Correct':'Mismatch')+' · '+r.output+' output tokens';
+ }
+ $('time').textContent=s.a.seconds&&s.b.seconds?(s.a.seconds/s.b.seconds).toFixed(2)+'×':'—';
+ $('visible').textContent=s.a.output&&s.b.output?saving(t.counts[0]+s.a.output,t.counts[1]+s.b.output):'—';
+ const complete=state.filter(x=>x.a.seconds&&x.b.seconds&&x.a.output&&x.b.output);
+ const errors=k=>complete.filter(x=>!x[k].correct).length;
+ const misses=errors('b'), base=errors('a');
+ $('accuracy').textContent=complete.length ? 'Compact accuracy '+((1-misses/complete.length)*100).toFixed(2)+'% · Errors '+base+' → '+misses+' · '+(base ? (3*misses<=base?'Error target reached in sample':'Error target missed in sample'):'No baseline errors to reduce')+'. The 99.99% reliability target requires independent validation.' : 'Goals: 99.99% accuracy and at most one-third as many errors.';
+ $('graded').textContent=complete.length+' complete pairs · '+complete.filter(x=>x.a.correct).length+' A correct · '+complete.filter(x=>x.b.correct).length+' B correct';
+}
+function display(){
+ const t=tasks[i];
+ $('question').value=i;
+ $('message').textContent='';
+ $('order').textContent=i%2?'Try B first, then A in a fresh chat.':'Try A first, then B in a fresh chat.';
+ for(const [idx,k] of ['a','b'].entries()){
+   $('p'+k).value=t[k];
+   $('count'+k).textContent=t.counts[idx]+' tokens';
+   $('bar'+k).style.width=100*t.counts[idx]/Math.max(...t.counts)+'%';
+   $('sec'+k).value=state[i][k].seconds??'';
+   $('out'+k).value=state[i][k].text??'';
+ }
+ $('saved').textContent=saving(...t.counts);
+ refresh();
+}
+$('question').onchange=()=>{i=Number($('question').value);display()};
+$('next').onclick=()=>{i=(i+1)%tasks.length;display()};
+$('export').onclick=()=>{
+ const rows=[];
+ state.forEach((s,j)=>{
+   if(!(s.a.seconds&&s.b.seconds&&s.a.output&&s.b.output))return;
+   for(const [idx,k] of ['a','b'].entries()){
+     const {seconds,output,correct}=s[k];
+     rows.push({task_id:tasks[j].id,variant:k==='a'?'baseline':'compact',seconds,correct,input:tasks[j].counts[idx],output,version:'verify-v2',format_mismatch:k==='a'?!s[k].text.trim().split('\n').pop().trim().startsWith('FINAL:'):/^FINAL:|\n/.test(s[k].text.trim())});
+   }
+ });
+ if(!rows.length){$('message').textContent='Enter both times and both replies first.';return}
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(rows,null,2)],{type:'application/json'}));
+ a.download='compact-scores.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+display();
+</script></body></html>

@@ -1,5 +1,13 @@
 # Response Trial
 
+## Current experiment · Accuracy and token use
+
+[Download the offline comparison](compact/compare.html) using **Download raw file**. Version 2 asks ChatGPT to verify constraints before returning just the answer. Across 50 questions the input count fell from 3,756 to 1,915 tokens (49.0%). Live accuracy, speed and total token savings are unverified.
+
+We prioritize 99.99% accuracy and at most one-third as many errors. Other goals are 3× speed and 20–50% fewer tokens. The tool measures visible text only. [Run and score a comparison](compact/README.md) · [Reliability protocol](compact/VALIDATION.md) · [Token audit](compact/audit.csv)
+
+## Earlier experiment · Different prompts and goals
+
 **Asking ChatGPT to check constraints and give only the final line did not deliver the two 30% gains we tested.** Across 37 paired questions, the concise prompt made two fewer mistakes but took slightly longer at the median.
 
 This standalone experiment compares two ways of asking the same questions in ChatGPT. It runs independently of BuilderGPT. No API key or installation is required for the browser tool.
