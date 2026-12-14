@@ -3,13 +3,14 @@ from datetime import datetime, timezone
 import json
 from time import monotonic
 from statistics import median
-import tiktoken
 if __package__:
     from .deck import ROOT, TASKS, VERSION
     from .efficiency import summarize
+    from .monitor import check_once
 else:
     from deck import ROOT, TASKS, VERSION
     from efficiency import summarize
+    from monitor import check_once
 
 OUT = ROOT.parents[1]/'trial-checkpoints'/VERSION
 
@@ -25,8 +26,10 @@ def grade(text, key, arm):
 def now():
     return datetime.now(timezone.utc).isoformat()
 
-def main():
-    enc = tiktoken.get_encoding('o200k_base')
+def main(enc=None):
+    if enc is None:
+        import tiktoken
+        enc = tiktoken.get_encoding('o200k_base')
     OUT.mkdir(parents=True,exist_ok=True)
     audit = OUT/'audit.csv'
     if not audit.exists():
@@ -80,6 +83,12 @@ def main():
         rows.append(row)
         if len(rows)%2==0:
             print('Complete pairs:',len(rows)//2)
+            # The pair is already on disk. Checking never requires a scheduler or a remote request.
+            result = check_once(OUT.parents[1])
+            print('Local verification', result['state'], '· Stage 2', result['stage2_status'])
+            if result['state'] == 'invalid':
+                print(result['message'])
+                return
     summary=summarize(rows)
     summary['speed_ratio']=median(r['seconds'] for r in rows if r['variant']=='baseline')/median(r['seconds'] for r in rows if r['variant']=='compact')
     summary['format_mismatches']=[[r['task_id'],r['variant']] for r in rows if r['format_mismatch']]

@@ -48,7 +48,7 @@ Run `python compact/efficiency.py compact-scores.json` from the project root on 
 
 ## Manual recording with resume
 
-Install tiktoken 0.14.0, then run `python compact/manual.py` from the project root. The tokenizer may download its public vocabulary on first use. Submit each displayed prompt yourself in a fresh chat. Record only synthetic replies. The recorder keeps times, model labels, status and numeric scores outside the repository under trial-checkpoints, with a separate token audit for each version. Enter q at the model prompt to pause. Run the same command to resume. Stop at service limits. No response text is saved. Formatting flags detect missing baseline prefixes and extra compact lines or prefixes. Inspect other mismatches independently. Timing includes manual reaction delays.
+Install tiktoken 0.14.0, then run `python compact/manual.py` from the project root. The tokenizer may download its public vocabulary on first use. Submit each displayed prompt yourself in a fresh chat. Record only synthetic replies. The recorder keeps times, model labels, status and numeric scores outside the repository under trial-checkpoints, with a separate token audit for each version. Enter q at the model prompt to pause. Run the same command to resume. Stop at service limits. No response text is saved. Formatting flags detect missing baseline prefixes and extra compact lines or prefixes. Inspect other mismatches independently. Timing includes manual reaction delays. After every complete pair the recorder runs the offline check directly. A pause between arms leaves that pair pending and retains the first attempt.
 
 ## Decision
 
@@ -61,7 +61,7 @@ Run `python3 compact/monitor.py` from the project root, once per check. The moni
 
 Use one private directory for the current version. The preferred location is `../trial-checkpoints/<version>/`, where the recorder saves `first-attempts.jsonl` and its matching `audit.csv`. A browser export named `compact-scores.json` is also supported. Keep only one development source in the study directory. For verification add `protocol.json`, `holdout.jsonl` and `review.json` as specified in the [validation protocol](VALIDATION.md). The monitor also accepts a single study in `../trial-checkpoints/` or a development export with its matching files in the workspace root. It refuses to combine locations.
 
-Each invocation atomically updates the private `last-check.json` under the version directory with a UTC timestamp, counts and stage status. No raw messages or answer keys go into this record. Input and verifier fingerprints let the monitor skip unchanged waiting data. If a record is incomplete or conflicts with another export, preserve the original attempt and investigate the files. Do not discard failures.
+Each invocation atomically updates the private `last-check.json` under the version directory with a UTC timestamp, counts and stage status. No raw messages or answer keys go into this record. Input and verifier fingerprints let the monitor skip unchanged waiting data. If a record conflicts with another export, preserve the original attempt and investigate the files. Do not discard failures.
 
 - `waiting` means that the check worked and the evidence is insufficient. Stage 2 stays locked while stage 1 is unverified.
 - `invalid` means the check found a problem reading or validating the evidence. The monitor exits with code 2.

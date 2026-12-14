@@ -8,9 +8,11 @@ from tempfile import NamedTemporaryFile
 if __package__:
     from .deck import ROOT, VERSION
     from .verify import digest, verify
+    from .efficiency import IncompletePairs
 else:
     from deck import ROOT, VERSION
     from verify import digest, verify
+    from efficiency import IncompletePairs
 
 
 FILES = {'development_data': ('compact-scores.json', 'first-attempts.jsonl'),
@@ -81,6 +83,10 @@ def check_once(workspace):
                           joint_pass=result['joint_pass'],
                           development_pairs=result.get('development', {}).get('pairs', 0),
                           heldout_pairs=result.get('validation', {}).get('pairs', 0))
+    except IncompletePairs as exc:
+        # A recorder can pause between the two arms. Keep the unmatched attempt on disk.
+        report.update(state='waiting', changed=key != old.get('fingerprint'),
+                      development_pairs=exc.complete_pairs, heldout_pairs=0)
     except (ValueError, TypeError, KeyError, AttributeError, OverflowError, OSError):
         report.update(changed=old.get('state') != 'invalid' or
                       old.get('fingerprint') != report.get('fingerprint'),

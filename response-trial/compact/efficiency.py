@@ -6,6 +6,12 @@ from statistics import median
 import json
 from pathlib import Path
 
+class IncompletePairs(ValueError):
+    def __init__(self, count):
+        super().__init__('Complete pairs required')
+        self.complete_pairs = count
+
+
 def summarize(rows):
     with Path(__file__).with_name('audit.csv').open(encoding='utf8') as f:
         audit = {r['task_id']: r for r in csv.DictReader(f) if r['task_id'] != 'TOTAL'}
@@ -29,7 +35,7 @@ def summarize(rows):
             raise ValueError('Input count does not match the audited prompt version')
         pairs[name][arm] = row
     if not pairs or any(len(pair) != 2 for pair in pairs.values()):
-        raise ValueError('Complete pairs required')
+        raise IncompletePairs(sum(len(pair) == 2 for pair in pairs.values()))
     report = dict(pairs=len(pairs), complete=len(pairs)==len(audit), fixed=[], introduced=[], both_wrong=[])
     for name, pair in pairs.items():
         a,b = (pair[arm]['correct'] for arm in arms)
